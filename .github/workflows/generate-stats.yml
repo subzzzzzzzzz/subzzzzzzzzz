@@ -1,0 +1,95 @@
+name: Generate Stats
+
+# Requires repo secret METRICS_TOKEN: a classic PAT with read:user (and repo for private contributions).
+on:
+  schedule:
+    - cron: '30 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-update
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Contribution snake
+        uses: Platane/snk/svg-only@v3
+        continue-on-error: true
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            profile/snake.svg
+            profile/snake-dark.svg?palette=github-dark
+
+      - name: 3D contribution calendar (dark)
+        uses: lowlighter/metrics@v3.34
+        continue-on-error: true
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: ${{ github.repository_owner }}
+          template: classic
+          base: ''
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year
+          config_theme: dark
+          filename: profile/isocalendar-dark.svg
+          output_action: none
+          committer_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 3D contribution calendar (light)
+        uses: lowlighter/metrics@v3.34
+        continue-on-error: true
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: ${{ github.repository_owner }}
+          template: classic
+          base: ''
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year
+          filename: profile/isocalendar-light.svg
+          output_action: none
+          committer_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Top languages (dark)
+        uses: lowlighter/metrics@v3.34
+        continue-on-error: true
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: ${{ github.repository_owner }}
+          template: classic
+          base: ''
+          plugin_languages: yes
+          plugin_languages_sections: most-used
+          config_theme: dark
+          filename: profile/languages-dark.svg
+          output_action: none
+          committer_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Top languages (light)
+        uses: lowlighter/metrics@v3.34
+        continue-on-error: true
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: ${{ github.repository_owner }}
+          template: classic
+          base: ''
+          plugin_languages: yes
+          plugin_languages_sections: most-used
+          filename: profile/languages-light.svg
+          output_action: none
+          committer_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit generated SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/
+          git diff --cached --quiet || git commit -m "chore: refresh profile stats"
+          git push

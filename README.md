@@ -1,0 +1,105 @@
+<div align="center">
+
+<img src="profile/banner.svg" alt="Subrahmanya Bhat A - Senior Full-Stack Engineer &#124; AI & Web Platform Architect" width="100%" />
+
+<a href="https://github.com/subzzzzzzzzz">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=640&lines=Architecting%20enterprise%20Angular%20platforms;Building%20agentic%20AI%20developer%20tooling%20(MCP%20%2B%20Agent%20Skills);Modernizing%20legacy%20apps%20with%20zero%20downtime;Shipping%20design%20systems%20at%20scale" alt="Typing tagline" />
+</a>
+
+<p>
+  <a href="https://subrahmanya-bhat.web.app/"><img src="https://img.shields.io/badge/Portfolio-0F172A?style=for-the-badge&logo=firebase&logoColor=38BDF8" alt="Portfolio" /></a>
+  <a href="https://linkedin.com/in/subzzzzzzzzz/"><img src="https://img.shields.io/badge/LinkedIn-0F172A?style=for-the-badge&logo=linkedin&logoColor=38BDF8" alt="LinkedIn" /></a>
+  <a href="https://leetcode.com/u/Subzzzzzzzzz/"><img src="https://img.shields.io/badge/LeetCode-0F172A?style=for-the-badge&logo=leetcode&logoColor=38BDF8" alt="LeetCode" /></a>
+  <a href="mailto:subbu.amuji@gmail.com"><img src="https://img.shields.io/badge/Email-0F172A?style=for-the-badge&logo=gmail&logoColor=38BDF8" alt="Email" /></a>
+</p>
+
+</div>
+
+## 👋 About
+
+Senior Full-Stack Engineer with 8+ years of experience building large-scale enterprise web applications, modular design systems and agentic AI developer platforms. Currently UI Lead at Sacumen, working with LevelBlue (formerly AT&T Cybersecurity).
+
+📍 Bengaluru, India
+
+- 🔭 Leading the AngularJS → Angular 18 hybrid modernization of a SIEM platform
+- 🤖 Building AI Agent Skills and MCP + Playwright automation for the SDLC
+- 🧩 Evolving a shared enterprise component library with secondary entry points
+- 🧠 Sharpening DSA on LeetCode (dynamic programming streak)
+- 💬 Ask me about Angular migrations, design systems, MCP, Electron
+
+## 🛠️ Toolkit
+
+**Frontend**<br/>
+<img src="https://skillicons.dev/icons?i=ts,js,angular,react,rxjs,tailwind,sass,html,css&theme=dark" alt="Frontend icons" />
+
+**Backend & Desktop**<br/>
+<img src="https://skillicons.dev/icons?i=nodejs,express,mongodb,electron,python,supabase&theme=dark" alt="Backend & Desktop icons" />
+
+**Quality & Testing**<br/>
+<img src="https://skillicons.dev/icons?i=jest,cypress,playwright,eslint&theme=dark" alt="Quality & Testing icons" />
+
+**Tooling & Cloud**<br/>
+<img src="https://skillicons.dev/icons?i=nx,webpack,docker,aws,git,vscode&theme=dark" alt="Tooling & Cloud icons" />
+
+
+## 🤖 Agentic engineering
+
+I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails instead of vibes.
+
+- **Agent Skills platform** across Claude Code and Cursor: ticket-to-PR pipelines, bug diagnosis, pattern-compliance checks that stop duplicate components.
+- **MCP + Playwright regression runner**: headless, autonomous verification across 24 checklist sections, producing PR-ready test evidence.
+- **Search-before-deciding guardrails**: agents must find existing patterns and library barrels before generating code.
+- **Recognition**: Player of the Series (Q1 2025-26) for AI adoption across cross-repo engineering work.
+
+## 🚀 Featured work
+
+| Project | What it is | Tech |
+| --- | --- | --- |
+| **Enterprise AI Agent Skills Platform** | Multi-repo agent ecosystem for ticket ingestion, compliant code generation, bug diagnosis and automated PR test evidence. | `MCP` `Playwright MCP` `Claude Code` `Cursor` `Node.js` |
+| **USM Anywhere modernization** | Phased AngularJS 1.8 → Angular 18 migration via @angular/upgrade with zero customer downtime, plus a shared design system with secondary entry points. | `Angular 18` `Signals` `RxJS` `D3` `Jest` `Cypress` |
+| **EPOS Connect & Webtool** | Cross-platform desktop and web suite for device management, firmware updates and live telemetry for enterprise headsets. | `Angular` `Electron` `WebSockets` `Node.js` |
+| **Supply Chain Hub** | Offline-capable multi-tenant B2B PWA integrated with SAP ERP, used by global manufacturers. | `Angular` `PWA` `Service Workers` `Angular Material` |
+
+## 🏆 Highlights
+
+- 🏆 Player of the Series, Q1 2025-26 and Q4 2023-24 (Sacumen)
+- 🏅 Player of the Month, Feb 2024 (Sacumen)
+- ⭐ SpotOn Mastermind (Aug 2022) and A Team (May 2022) (LTIMindtree)
+
+## 📊 Activity
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/snake.svg" />
+  <img alt="Contribution snake" src="profile/snake-dark.svg" width="100%" />
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/isocalendar-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/isocalendar-light.svg" />
+  <img alt="3D contribution calendar" src="profile/isocalendar-dark.svg" width="100%" />
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/languages-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/languages-light.svg" />
+  <img alt="Top languages" src="profile/languages-dark.svg" width="100%" />
+</picture>
+
+<a href="https://leetcode.com/u/Subzzzzzzzzz/">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/leetcode-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/leetcode-light.svg" />
+  <img alt="LeetCode stats: 139 solved" src="profile/leetcode-dark.svg" />
+</picture>
+</a>
+
+</div>
+
+---
+
+<div align="center">
+<sub>Auto-generated from <a href="config.yml">config.yml</a> by GitHub Actions. Last refresh: 8 Dec 2026, 5:02 pm (Asia/Kolkata)</sub>
+</div>

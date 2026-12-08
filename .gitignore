@@ -1,0 +1,5 @@
+node_modules
+.history
+.playwright-mcp
+assets/
+*.pdf
