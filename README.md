@@ -101,5 +101,5 @@ I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails
 ---
 
 <div align="center">
-<sub>Auto-generated from <a href="config.yml">config.yml</a> by GitHub Actions. Last refresh: 8 Dec 2026, 5:02 pm (Asia/Kolkata)</sub>
+<sub>Auto-generated from <a href="config.yml">config.yml</a> by GitHub Actions. Last refresh: 8 Dec 2026, 5:10 pm (Asia/Kolkata)</sub>
 </div>
