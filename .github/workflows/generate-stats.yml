@@ -29,7 +29,7 @@ jobs:
             profile/snake-dark.svg?palette=github-dark
 
       - name: 3D contribution calendar (dark)
-        uses: lowlighter/metrics@v3.34
+        uses: lowlighter/metrics@v4
         continue-on-error: true
         with:
           token: ${{ secrets.METRICS_TOKEN }}
@@ -44,7 +44,7 @@ jobs:
           committer_token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: 3D contribution calendar (light)
-        uses: lowlighter/metrics@v3.34
+        uses: lowlighter/metrics@v4
         continue-on-error: true
         with:
           token: ${{ secrets.METRICS_TOKEN }}
@@ -58,7 +58,7 @@ jobs:
           committer_token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Top languages (dark)
-        uses: lowlighter/metrics@v3.34
+        uses: lowlighter/metrics@v4
         continue-on-error: true
         with:
           token: ${{ secrets.METRICS_TOKEN }}
@@ -73,7 +73,7 @@ jobs:
           committer_token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Top languages (light)
-        uses: lowlighter/metrics@v3.34
+        uses: lowlighter/metrics@v4
         continue-on-error: true
         with:
           token: ${{ secrets.METRICS_TOKEN }}
