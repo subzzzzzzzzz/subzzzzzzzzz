@@ -31,8 +31,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit changes
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Subrahmanya Bhat A"
+          git config user.email "subbu.amuji@gmail.com"
           git add README.md profile/
           git diff --cached --quiet || git commit -m "chore: refresh README"
           git push
