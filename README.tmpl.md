@@ -100,5 +100,17 @@
 ---
 
 <div align="center">
-<sub>Auto-generated from <a href="config.yml">config.yml</a> by GitHub Actions. Last refresh: {{refreshDate}}</sub>
+
+This <i>README</i> file is generated <b>every 6 hours</b>!<br/>
+Last refresh: {{refreshDate}}<br/>
+<sub>Source: <a href="config.yml">config.yml</a> + GitHub Actions</sub>
+
+<p>
+  <a href="https://github.com/{{handle}}/{{handle}}/actions/workflows/update-readme.yml"><img src="https://github.com/{{handle}}/{{handle}}/actions/workflows/update-readme.yml/badge.svg?branch=main" alt="Update README build status" /></a>
+  <a href="https://github.com/{{handle}}/{{handle}}/stargazers"><img src="https://img.shields.io/github/stars/{{handle}}/{{handle}}?style=flat&logo=github" alt="Stars" /></a>
+  <a href="https://github.com/{{handle}}/{{handle}}/forks"><img src="https://img.shields.io/github/forks/{{handle}}/{{handle}}?style=flat&logo=github" alt="Forks" /></a>
+  <a href="https://github.com/{{handle}}"><img src="https://badges.frapsoft.com/os/v2/open-source.svg?v=103" alt="Open Source Love" /></a>
+  <img src="https://api.visitorbadge.io/api/visitors?path={{handle}}%2F{{handle}}&label=VISITORS&countColor=%23263759" alt="Visitors" />
+</p>
+
 </div>
