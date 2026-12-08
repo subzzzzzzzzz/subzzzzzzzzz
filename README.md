@@ -36,10 +36,10 @@ Senior Full-Stack Engineer with 8+ years of experience building large-scale ente
 <img src="https://skillicons.dev/icons?i=nodejs,express,mongodb,electron,python,supabase&theme=dark" alt="Backend & Desktop icons" />
 
 **Quality & Testing**<br/>
-<img src="https://skillicons.dev/icons?i=jest,cypress,playwright,eslint&theme=dark" alt="Quality & Testing icons" />
+<img src="https://skillicons.dev/icons?i=jest,cypress&theme=dark" alt="Quality & Testing icons" />
 
 **Tooling & Cloud**<br/>
-<img src="https://skillicons.dev/icons?i=nx,webpack,docker,aws,git,vscode&theme=dark" alt="Tooling & Cloud icons" />
+<img src="https://skillicons.dev/icons?i=webpack,docker,aws,git,vscode&theme=dark" alt="Tooling & Cloud icons" />
 
 
 ## 🤖 Agentic engineering

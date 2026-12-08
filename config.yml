@@ -38,9 +38,9 @@ stack:
   - group: Backend & Desktop
     icons: [nodejs, express, mongodb, electron, python, supabase]
   - group: Quality & Testing
-    icons: [jest, cypress, playwright, eslint]
+    icons: [jest, cypress]
   - group: Tooling & Cloud
-    icons: [nx, webpack, docker, aws, git, vscode]
+    icons: [webpack, docker, aws, git, vscode]
 
 ai:
   title: Agentic engineering
