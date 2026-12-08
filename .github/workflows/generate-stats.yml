@@ -39,7 +39,7 @@ jobs:
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
           config_theme: dark
-          filename: profile/isocalendar-dark.svg
+          filename: isocalendar-dark.svg
           output_action: none
           committer_token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -53,7 +53,7 @@ jobs:
           base: ''
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
-          filename: profile/isocalendar-light.svg
+          filename: isocalendar-light.svg
           output_action: none
           committer_token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -68,7 +68,7 @@ jobs:
           plugin_languages: yes
           plugin_languages_sections: most-used
           config_theme: dark
-          filename: profile/languages-dark.svg
+          filename: languages-dark.svg
           output_action: none
           committer_token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -82,9 +82,20 @@ jobs:
           base: ''
           plugin_languages: yes
           plugin_languages_sections: most-used
-          filename: profile/languages-light.svg
+          filename: languages-light.svg
           output_action: none
           committer_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Collect metrics renders
+        run: |
+          ls -la /metrics_renders || true
+          for f in isocalendar-dark isocalendar-light languages-dark languages-light; do
+            if [ -f "/metrics_renders/$f.svg" ]; then
+              cp "/metrics_renders/$f.svg" "profile/$f.svg"
+            else
+              echo "::warning::missing $f.svg"
+            fi
+          done
 
       - name: Commit generated SVGs
         run: |
