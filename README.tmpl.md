@@ -102,15 +102,14 @@
 <div align="center">
 
 This <i>README</i> file is generated <b>every 6 hours</b>!<br/>
-Last refresh: {{refreshDate}}<br/>
-<sub>Source: <a href="config.yml">config.yml</a> + GitHub Actions</sub>
+Last refresh: {{refreshDate}}
 
 <p>
-  <a href="https://github.com/{{handle}}/{{handle}}/actions/workflows/update-readme.yml"><img src="https://github.com/{{handle}}/{{handle}}/actions/workflows/update-readme.yml/badge.svg?branch=main" alt="Update README build status" /></a>
-  <a href="https://github.com/{{handle}}/{{handle}}/stargazers"><img src="https://img.shields.io/github/stars/{{handle}}/{{handle}}?style=flat&logo=github" alt="Stars" /></a>
-  <a href="https://github.com/{{handle}}/{{handle}}/forks"><img src="https://img.shields.io/github/forks/{{handle}}/{{handle}}?style=flat&logo=github" alt="Forks" /></a>
-  <a href="https://github.com/{{handle}}"><img src="https://badges.frapsoft.com/os/v2/open-source.svg?v=103" alt="Open Source Love" /></a>
-  <img src="https://api.visitorbadge.io/api/visitors?path={{handle}}%2F{{handle}}&label=VISITORS&countColor=%23263759" alt="Visitors" />
+  <a href="https://github.com/{{handle}}/{{handle}}/actions/workflows/update-readme.yml"><img src="https://github.com/{{handle}}/{{handle}}/actions/workflows/update-readme.yml/badge.svg?branch=main" alt="Update README build status" height="20" align="absmiddle" /></a>
+  <a href="https://github.com/{{handle}}/{{handle}}/stargazers"><img src="https://img.shields.io/github/stars/{{handle}}/{{handle}}?style=flat&logo=github" alt="Stars" height="20" align="absmiddle" /></a>
+  <a href="https://github.com/{{handle}}/{{handle}}/forks"><img src="https://img.shields.io/github/forks/{{handle}}/{{handle}}?style=flat&logo=github" alt="Forks" height="20" align="absmiddle" /></a>
+  <a href="https://github.com/{{handle}}"><img src="https://badges.frapsoft.com/os/v2/open-source.svg?v=103" alt="Open Source Love" height="20" align="absmiddle" /></a>
+  <img src="https://api.visitorbadge.io/api/visitors?path={{handle}}%2F{{handle}}&label=VISITORS&countColor=%23263759" alt="Visitors" height="20" align="absmiddle" />
 </p>
 
 </div>

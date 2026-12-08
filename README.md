@@ -103,15 +103,14 @@ I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails
 <div align="center">
 
 This <i>README</i> file is generated <b>every 6 hours</b>!<br/>
-Last refresh: 8 Dec 2026, 5:29 pm (Asia/Kolkata)<br/>
-<sub>Source: <a href="config.yml">config.yml</a> + GitHub Actions</sub>
+Last refresh: 8 Dec 2026, 5:30 pm (Asia/Kolkata)
 
 <p>
-  <a href="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml"><img src="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml/badge.svg?branch=main" alt="Update README build status" /></a>
-  <a href="https://github.com/subzzzzzzzzz/subzzzzzzzzz/stargazers"><img src="https://img.shields.io/github/stars/subzzzzzzzzz/subzzzzzzzzz?style=flat&logo=github" alt="Stars" /></a>
-  <a href="https://github.com/subzzzzzzzzz/subzzzzzzzzz/forks"><img src="https://img.shields.io/github/forks/subzzzzzzzzz/subzzzzzzzzz?style=flat&logo=github" alt="Forks" /></a>
-  <a href="https://github.com/subzzzzzzzzz"><img src="https://badges.frapsoft.com/os/v2/open-source.svg?v=103" alt="Open Source Love" /></a>
-  <img src="https://api.visitorbadge.io/api/visitors?path=subzzzzzzzzz%2Fsubzzzzzzzzz&label=VISITORS&countColor=%23263759" alt="Visitors" />
+  <a href="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml"><img src="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml/badge.svg?branch=main" alt="Update README build status" height="20" align="absmiddle" /></a>
+  <a href="https://github.com/subzzzzzzzzz/subzzzzzzzzz/stargazers"><img src="https://img.shields.io/github/stars/subzzzzzzzzz/subzzzzzzzzz?style=flat&logo=github" alt="Stars" height="20" align="absmiddle" /></a>
+  <a href="https://github.com/subzzzzzzzzz/subzzzzzzzzz/forks"><img src="https://img.shields.io/github/forks/subzzzzzzzzz/subzzzzzzzzz?style=flat&logo=github" alt="Forks" height="20" align="absmiddle" /></a>
+  <a href="https://github.com/subzzzzzzzzz"><img src="https://badges.frapsoft.com/os/v2/open-source.svg?v=103" alt="Open Source Love" height="20" align="absmiddle" /></a>
+  <img src="https://api.visitorbadge.io/api/visitors?path=subzzzzzzzzz%2Fsubzzzzzzzzz&label=VISITORS&countColor=%23263759" alt="Visitors" height="20" align="absmiddle" />
 </p>
 
 </div>
