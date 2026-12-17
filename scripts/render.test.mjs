@@ -23,12 +23,11 @@ test('fetchLeetCode throws on HTTP error', async () => {
   await assert.rejects(fetchLeetCode('x', async () => ({ ok: false, status: 403 })), /403/);
 });
 
-test('buildView joins icons and tags', () => {
-  const v = buildView({ timezone: 'Asia/Kolkata', tagline_lines: ['a b', 'c'], stack: [{ group: 'g', icons: ['ts', 'js'] }], projects: [{ tags: ['x', 'y'] }] }, {}, []);
+test('buildView encodes the typing lines and formats the refresh date in the configured timezone', () => {
+  const v = buildView({ timezone: 'Asia/Kolkata', tagline_lines: ['a b', 'c'] }, { total: 1 }, new Date('2026-12-08T12:00:00Z'));
   assert.equal(v.typingLines, 'a%20b;c');
-  assert.equal(v.stack[0].iconsCsv, 'ts,js');
-  assert.equal(v.projects[0].tagsText, '`x` `y`');
-  assert.equal(v.hasFeaturedRepos, false);
+  assert.match(v.refreshDate, /8 Dec 2026, 5:30 pm \(Asia\/Kolkata\)/);
+  assert.equal(v.leetcode.total, 1);
 });
 
 test('leetcodeSvg escapes and renders', () => {

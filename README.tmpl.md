@@ -6,10 +6,17 @@
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=640&lines={{typingLines}}" alt="Typing tagline" />
 </a>
 
+<a href="{{links.portfolio}}">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cta-dark.{{ver.cta-dark}}.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cta-light.{{ver.cta-light}}.svg" />
+  <img alt="{{portfolio.headline}}: {{links.portfolio}}" src="profile/cta-dark.{{ver.cta-dark}}.svg" width="100%" />
+</picture>
+</a>
+
 <p>
-  <a href="{{links.portfolio}}"><img src="https://img.shields.io/badge/Portfolio-0F172A?style=for-the-badge&logo=firebase&logoColor=38BDF8" alt="Portfolio" /></a>
-  <a href="{{links.linkedin}}"><img src="https://img.shields.io/badge/LinkedIn-0F172A?style=for-the-badge&logo=linkedin&logoColor=38BDF8" alt="LinkedIn" /></a>
-  <a href="{{links.leetcode}}"><img src="https://img.shields.io/badge/LeetCode-0F172A?style=for-the-badge&logo=leetcode&logoColor=38BDF8" alt="LeetCode" /></a>
+  <a href="{{links.linkedin}}"><img src="profile/badge-linkedin.{{ver.badge-linkedin}}.svg" alt="LinkedIn" height="32" /></a>
+  <a href="{{links.leetcode}}"><img src="profile/badge-leetcode.{{ver.badge-leetcode}}.svg" alt="LeetCode" height="32" /></a>
 </p>
 
 </div>
@@ -20,44 +27,14 @@
 
 📍 {{location}}
 
-{{#now}}
-- {{{.}}}
-{{/now}}
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/toolkit-dark.{{ver.toolkit-dark}}.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/toolkit-light.{{ver.toolkit-light}}.svg" />
+  <img alt="Toolkit" src="profile/toolkit-dark.{{ver.toolkit-dark}}.svg" width="100%" />
+</picture>
+</p>
 
-## 🛠️ Toolkit
-
-{{#stack}}
-**{{group}}**<br/>
-<img src="https://skillicons.dev/icons?i={{iconsCsv}}&theme=dark" alt="{{group}} icons" />
-
-{{/stack}}
-
-## 🤖 {{ai.title}}
-
-{{ai.intro}}
-
-{{#ai.items}}
-- {{{.}}}
-{{/ai.items}}
-
-## 🚀 Featured work
-
-| Project | What it is | Tech |
-| --- | --- | --- |
-{{#projects}}
-| **{{name}}** | {{blurb}} | {{tagsText}} |
-{{/projects}}
-
-{{#hasFeaturedRepos}}
-### Open source
-
-| Repo | Description | Language | ⭐ |
-| --- | --- | --- | --- |
-{{#featuredRepos}}
-| [{{name}}]({{url}}) | {{description}} | {{language}} | {{stars}} |
-{{/featuredRepos}}
-
-{{/hasFeaturedRepos}}
 ## 🧭 Career
 
 <div align="center">

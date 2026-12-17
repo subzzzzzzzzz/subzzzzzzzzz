@@ -12,6 +12,9 @@ import { computeStreaks, mascotPanel, MASCOT_PANEL_WIDTH } from './mascot.mjs';
 import { citySvg, prepareLanguages } from './city.mjs';
 import { timelineSvg } from './timeline.mjs';
 import { parseCalendar, giantCalendarSvg } from './giant.mjs';
+import { ctaSvg, badgeSvg } from './portfolio-card.mjs';
+import { toolkitSvg } from './toolkit.mjs';
+import { LINKEDIN, LEETCODE, BRAND } from './icons.mjs';
 const CARD_WIDTH = 900;
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -113,34 +116,13 @@ export async function fetchLanguages(owner, token, fetchImpl = fetch) {
   return [...totals].map(([name, bytes]) => ({ name, bytes }));
 }
 
-async function fetchRepos(owner, names, token) {
-  const out = [];
-  for (const name of names) {
-    try {
-      const res = await fetch(`https://api.github.com/repos/${owner}/${name}`, {
-        headers: { Accept: 'application/vnd.github+json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const r = await res.json();
-      out.push({ name: r.name, url: r.html_url, description: r.description ?? '', language: r.language ?? '-', stars: r.stargazers_count });
-    } catch (e) {
-      console.warn(`repo ${name}: ${e.message}`);
-    }
-  }
-  return out;
-}
-
-export function buildView(cfg, leetcode, featuredRepos, now = new Date()) {
+export function buildView(cfg, leetcode, now = new Date()) {
   const refreshDate = new Intl.DateTimeFormat('en-IN', {
     dateStyle: 'medium', timeStyle: 'short', timeZone: cfg.timezone,
   }).format(now) + ` (${cfg.timezone})`;
   return {
     ...cfg,
     typingLines: cfg.tagline_lines.map(encodeURIComponent).join(';'),
-    stack: cfg.stack.map(s => ({ ...s, iconsCsv: s.icons.join(',') })),
-    projects: cfg.projects.map(x => ({ ...x, tagsText: x.tags.map(t => `\`${t}\``).join(' ') })),
-    featuredRepos,
-    hasFeaturedRepos: featuredRepos.length > 0,
     leetcode,
     refreshDate,
   };
@@ -159,10 +141,6 @@ async function main() {
     console.warn(`LeetCode fetch failed (${e.message}); using cached data`);
     leetcode = (await readJsonIfExists(cachePath)) ?? FALLBACK_LEETCODE;
   }
-
-  const repos = cfg.featured_repos?.length
-    ? await fetchRepos(cfg.handle, cfg.featured_repos, process.env.GITHUB_TOKEN)
-    : [];
 
   await writeFile(p('profile', 'banner.svg'), bannerSvg(cfg));
 
@@ -210,9 +188,17 @@ async function main() {
     }
   }
   await removeLegacy(p('profile'));
+  // Portfolio card (mini browser with a miniature of the portfolio hero), brand-coloured link badges, toolkit card.
+  const card = { url: cfg.links.portfolio, name: `${cfg.name}.`, ...cfg.portfolio };
+  for (const theme of ['dark', 'light']) {
+    versions[`cta-${theme}`] = await publishSvg(p('profile'), `cta-${theme}`, ctaSvg(card, theme));
+    versions[`toolkit-${theme}`] = await publishSvg(p('profile'), `toolkit-${theme}`, toolkitSvg(cfg.stack, theme));
+  }
+  versions['badge-linkedin'] = await publishSvg(p('profile'), 'badge-linkedin', badgeSvg('LinkedIn', LINKEDIN, BRAND.linkedin));
+  versions['badge-leetcode'] = await publishSvg(p('profile'), 'badge-leetcode', badgeSvg('LeetCode', LEETCODE, BRAND.leetcode));
   const cityAlt = `Tech city of my languages: ${languages.slice(0, 3).map(l => l.name).join(', ')} and more`;
 
-  const view = { ...buildView(cfg, leetcode, repos), mascotAlt: mascot.label, lcVersion: versions, ver: versions, cityAlt };
+  const view = { ...buildView(cfg, leetcode), mascotAlt: mascot.label, lcVersion: versions, ver: versions, cityAlt };
   const readme = Mustache.render(await readFile(p('README.tmpl.md'), 'utf8'), view);
   await writeFile(p('README.md'), readme);
   console.log('README.md rendered');

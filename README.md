@@ -6,10 +6,17 @@
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=640&lines=Architecting%20enterprise%20Angular%20platforms;Building%20agentic%20AI%20developer%20tooling%20(MCP%20%2B%20Agent%20Skills);Modernizing%20legacy%20apps%20with%20zero%20downtime;Shipping%20design%20systems%20at%20scale" alt="Typing tagline" />
 </a>
 
+<a href="https://subrahmanya-bhat.web.app/">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cta-dark.e22e17b8.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cta-light.529907f7.svg" />
+  <img alt="See my full portfolio: https://subrahmanya-bhat.web.app/" src="profile/cta-dark.e22e17b8.svg" width="100%" />
+</picture>
+</a>
+
 <p>
-  <a href="https://subrahmanya-bhat.web.app/"><img src="https://img.shields.io/badge/Portfolio-0F172A?style=for-the-badge&logo=firebase&logoColor=38BDF8" alt="Portfolio" /></a>
-  <a href="https://linkedin.com/in/subzzzzzzzzz/"><img src="https://img.shields.io/badge/LinkedIn-0F172A?style=for-the-badge&logo=linkedin&logoColor=38BDF8" alt="LinkedIn" /></a>
-  <a href="https://leetcode.com/u/Subzzzzzzzzz/"><img src="https://img.shields.io/badge/LeetCode-0F172A?style=for-the-badge&logo=leetcode&logoColor=38BDF8" alt="LeetCode" /></a>
+  <a href="https://linkedin.com/in/subzzzzzzzzz/"><img src="profile/badge-linkedin.e8ca0fdf.svg" alt="LinkedIn" height="32" /></a>
+  <a href="https://leetcode.com/u/Subzzzzzzzzz/"><img src="profile/badge-leetcode.4b324c92.svg" alt="LeetCode" height="32" /></a>
 </p>
 
 </div>
@@ -20,44 +27,13 @@ Senior Full-Stack Engineer with 8+ years of experience building large-scale ente
 
 📍 Bengaluru, India
 
-- 🔭 Leading the AngularJS → Angular 18 hybrid modernization of a SIEM platform
-- 🤖 Building AI Agent Skills and MCP + Playwright automation for the SDLC
-- 🧩 Evolving a shared enterprise component library with secondary entry points
-- 🧠 Sharpening DSA on LeetCode (dynamic programming streak)
-- 💬 Ask me about Angular migrations, design systems, MCP, Electron
-
-## 🛠️ Toolkit
-
-**Frontend**<br/>
-<img src="https://skillicons.dev/icons?i=ts,js,angular,react,rxjs,tailwind,sass,html,css&theme=dark" alt="Frontend icons" />
-
-**Backend & Desktop**<br/>
-<img src="https://skillicons.dev/icons?i=nodejs,express,mongodb,electron,python,supabase&theme=dark" alt="Backend & Desktop icons" />
-
-**Quality & Testing**<br/>
-<img src="https://skillicons.dev/icons?i=jest,cypress&theme=dark" alt="Quality & Testing icons" />
-
-**Tooling & Cloud**<br/>
-<img src="https://skillicons.dev/icons?i=webpack,docker,aws,git,vscode&theme=dark" alt="Tooling & Cloud icons" />
-
-
-## 🤖 Agentic engineering
-
-I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails instead of vibes.
-
-- **Agent Skills platform** across Claude Code and Cursor: ticket-to-PR pipelines, bug diagnosis, pattern-compliance checks that stop duplicate components.
-- **MCP + Playwright regression runner**: headless, autonomous verification across 24 checklist sections, producing PR-ready test evidence.
-- **Search-before-deciding guardrails**: agents must find existing patterns and library barrels before generating code.
-- **Recognition**: Player of the Series (Q1 2025-26) for AI adoption across cross-repo engineering work.
-
-## 🚀 Featured work
-
-| Project | What it is | Tech |
-| --- | --- | --- |
-| **Enterprise AI Agent Skills Platform** | Multi-repo agent ecosystem for ticket ingestion, compliant code generation, bug diagnosis and automated PR test evidence. | `MCP` `Playwright MCP` `Claude Code` `Cursor` `Node.js` |
-| **USM Anywhere modernization** | Phased AngularJS 1.8 → Angular 18 migration via @angular/upgrade with zero customer downtime, plus a shared design system with secondary entry points. | `Angular 18` `Signals` `RxJS` `D3` `Jest` `Cypress` |
-| **EPOS Connect & Webtool** | Cross-platform desktop and web suite for device management, firmware updates and live telemetry for enterprise headsets. | `Angular` `Electron` `WebSockets` `Node.js` |
-| **Supply Chain Hub** | Offline-capable multi-tenant B2B PWA integrated with SAP ERP, used by global manufacturers. | `Angular` `PWA` `Service Workers` `Angular Material` |
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/toolkit-dark.7e89dbda.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/toolkit-light.453068f5.svg" />
+  <img alt="Toolkit" src="profile/toolkit-dark.7e89dbda.svg" width="100%" />
+</picture>
+</p>
 
 ## 🧭 Career
 
@@ -110,7 +86,7 @@ I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails
 <div align="center">
 
 This <i>README</i> file is generated <b>every day</b>!<br/>
-Last refresh: 17 Dec 2026, 7:33 pm (Asia/Kolkata)
+Last refresh: 17 Dec 2026, 8:08 pm (Asia/Kolkata)
 
 <p>
   <a href="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml"><img src="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml/badge.svg?branch=main" alt="Update README build status" height="20" align="absmiddle" /></a>
