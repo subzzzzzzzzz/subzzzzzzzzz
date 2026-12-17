@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="585" viewBox="0 0 1078 701" data-traffic-margin="1.49" font-family="'Segoe UI',Roboto,Arial,sans-serif" role="img" aria-label="Tech city: each building is a programming language and its height shows the share of my code. Top languages: TypeScript, HTML, JavaScript.">
-  <rect x="0.5" y="0.5" width="1077" height="700" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="585" viewBox="0 0 900 585" data-traffic-margin="1.49" font-family="'Segoe UI',Roboto,Arial,sans-serif" role="img" aria-label="Tech city: each building is a programming language and its height shows the share of my code. Top languages: TypeScript, HTML, JavaScript.">
+  <rect x="0.5" y="0.5" width="899" height="584" rx="10" fill="#ffffff" stroke="#d0d7de"/>
   <text x="24" y="30" font-size="15" font-weight="700" fill="#1f2328">Tech city</text>
   <text x="24" y="46" font-size="11" fill="#59636e">Each building is a language · height = share of my code</text>
   <defs><clipPath id="cross0"><polygon points="364.5,62.2 514.5,137.3 300.0,244.5 150.0,169.5"/></clipPath><clipPath id="cross1"><polygon points="150.0,169.5 300.0,244.5 55.5,366.8 -94.5,291.8"/></clipPath></defs>
-  <g transform="translate(329.0 305.0)">
+  <g transform="translate(20 8) scale(0.8221) translate(309.0 297.0)">
     <polygon points="0.0,-45.0 489.0,199.5 180.0,354.0 -309.0,109.5" fill="#e2e8f0" stroke="#d0d7de"/>
     <polygon points="-117.0,13.5 372.0,258.0 327.0,280.5 -162.0,36.0" fill="#cbd5e1"/><line x1="-139.50000000000003" y1="24.75000000000001" x2="349.5" y2="269.25" stroke="#94a3b8" stroke-dasharray="6 6"/><polygon points="-241.5,75.8 247.5,320.2 202.5,342.8 -286.5,98.2" fill="#cbd5e1"/><line x1="-264" y1="87" x2="225" y2="331.5" stroke="#94a3b8" stroke-dasharray="6 6"/><polygon points="342.0,126.0 387.0,148.5 78.0,303.0 33.0,280.5" fill="#cbd5e1"/><line x1="364.49999999999994" y1="137.25" x2="55.499999999999986" y2="291.75" stroke="#94a3b8" stroke-dasharray="6 6"/>
     <g transform="translate(0.0 61.5)">
@@ -17,8 +17,8 @@
         <line x1="0" y1="-213.25" x2="0" y2="-235.25" stroke="rgb(44,108,178)" stroke-width="2"/>
          <circle cx="0" cy="-237.25" r="3" fill="#ef4444"><animate attributeName="opacity" values="1;0.2;1" dur="1.4s" repeatCount="indefinite"/></circle>
       </g>
-      <g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="0.70s" fill="freeze"/><text x="0" y="-262.5" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2328">TS</text>
-      <text x="0" y="-250.5" text-anchor="middle" font-size="9.5" fill="#3178c6" font-weight="600">76%</text></g>
+      <g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="0.70s" fill="freeze"/><text x="0" y="-267.9634146341463" text-anchor="middle" font-size="14.0" font-weight="700" fill="#1f2328">TS</text>
+      <text x="0" y="-252.14939024390245" text-anchor="middle" font-size="12.2" fill="#3178c6" font-weight="600">76%</text></g>
     </g>
 <g transform="translate(112.5 117.7)">
       <polygon points="10.0,-41.5 56.5,-18.2 10.0,5.0 -36.5,-18.2" fill="#000" opacity="0.12"/>
@@ -30,8 +30,8 @@
         <polygon points="-40.0,-27.2 -32.5,-23.5 -32.5,-37.8 -40.0,-41.6" fill="#ffffff"></polygon><polygon points="-27.0,-20.7 -19.5,-17.0 -19.5,-31.3 -27.0,-35.1" fill="#ffffff"></polygon><polygon points="-13.9,-14.2 -6.5,-10.4 -6.5,-24.8 -13.9,-28.5" fill="#ffffff"></polygon><polygon points="-40.0,-55.9 -32.5,-52.2 -32.5,-66.6 -40.0,-70.3" fill="#ffffff"></polygon><polygon points="-27.0,-49.4 -19.5,-45.7 -19.5,-60.1 -27.0,-63.8" fill="#ffffff"></polygon><polygon points="-13.9,-42.9 -6.5,-39.2 -6.5,-53.6 -13.9,-57.3" fill="#ffffff"></polygon><polygon points="-40.0,-84.7 -32.5,-81.0 -32.5,-95.4 -40.0,-99.1" fill="rgb(170,57,29)" opacity="0.55"></polygon><polygon points="-27.0,-78.2 -19.5,-74.5 -19.5,-88.8 -27.0,-92.6" fill="#ffffff"></polygon><polygon points="-13.9,-71.7 -6.5,-68.0 -6.5,-82.3 -13.9,-86.1" fill="#ffffff"><animate attributeName="opacity" values="1;0.15;1" dur="5.1s" begin="0.7s" repeatCount="indefinite"/></polygon><polygon points="6.5,-10.4 13.9,-14.2 13.9,-28.5 6.5,-24.8" fill="#ffffff"></polygon><polygon points="19.5,-17.0 27.0,-20.7 27.0,-35.1 19.5,-31.3" fill="rgb(136,46,23)" opacity="0.55"></polygon><polygon points="32.5,-23.5 40.0,-27.2 40.0,-41.6 32.5,-37.8" fill="#ffffff"><animate attributeName="opacity" values="1;0.15;1" dur="4.3s" begin="2.6s" repeatCount="indefinite"/></polygon><polygon points="6.5,-39.2 13.9,-42.9 13.9,-57.3 6.5,-53.6" fill="rgb(136,46,23)" opacity="0.55"></polygon><polygon points="19.5,-45.7 27.0,-49.4 27.0,-63.8 19.5,-60.1" fill="#ffffff"></polygon><polygon points="32.5,-52.2 40.0,-55.9 40.0,-70.3 32.5,-66.6" fill="#ffffff"><animate attributeName="opacity" values="1;0.15;1" dur="2.8s" begin="0.8s" repeatCount="indefinite"/></polygon><polygon points="6.5,-68.0 13.9,-71.7 13.9,-86.1 6.5,-82.3" fill="#ffffff"><animate attributeName="opacity" values="1;0.15;1" dur="5.9s" begin="2.9s" repeatCount="indefinite"/></polygon><polygon points="19.5,-74.5 27.0,-78.2 27.0,-92.6 19.5,-88.8" fill="rgb(136,46,23)" opacity="0.55"></polygon><polygon points="32.5,-81.0 40.0,-84.7 40.0,-99.1 32.5,-95.4" fill="#ffffff"></polygon>
         
       </g>
-      <g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="0.88s" fill="freeze"/><text x="7.105427357601002e-15" y="-158.77034508353609" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2328">HTML</text>
-      <text x="7.105427357601002e-15" y="-146.77034508353609" text-anchor="middle" font-size="9.5" fill="#e34c26" font-weight="600">8.5%</text></g>
+      <g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="0.88s" fill="freeze"/><text x="7.105427357601002e-15" y="-164.23375971768243" text-anchor="middle" font-size="14.0" font-weight="700" fill="#1f2328">HTML</text>
+      <text x="7.105427357601002e-15" y="-148.41973532743853" text-anchor="middle" font-size="12.2" fill="#e34c26" font-weight="600">8.5%</text></g>
     </g>
 <g transform="translate(225.0 174.0)">
       <polygon points="10.0,-41.5 56.5,-18.3 10.0,5.0 -36.5,-18.3" fill="#000" opacity="0.12"/>
@@ -43,8 +43,8 @@
         <polygon points="-40.0,-27.1 -32.5,-23.4 -32.5,-37.5 -40.0,-41.3" fill="#ffffff"></polygon><polygon points="-27.0,-20.6 -19.5,-16.9 -19.5,-31.0 -27.0,-34.8" fill="#ffffff"><animate attributeName="opacity" values="1;0.15;1" dur="4.6s" begin="1.7s" repeatCount="indefinite"/></polygon><polygon points="-13.9,-14.1 -6.5,-10.3 -6.5,-24.5 -13.9,-28.2" fill="#ffffff"></polygon><polygon points="-40.0,-55.5 -32.5,-51.7 -32.5,-65.9 -40.0,-69.6" fill="rgb(181,168,68)" opacity="0.55"></polygon><polygon points="-27.0,-48.9 -19.5,-45.2 -19.5,-59.4 -27.0,-63.1" fill="rgb(181,168,68)" opacity="0.55"></polygon><polygon points="-13.9,-42.4 -6.5,-38.7 -6.5,-52.9 -13.9,-56.6" fill="rgb(181,168,68)" opacity="0.55"></polygon><polygon points="-40.0,-83.8 -32.5,-80.1 -32.5,-94.3 -40.0,-98.0" fill="#ffffff"></polygon><polygon points="-27.0,-77.3 -19.5,-73.6 -19.5,-87.8 -27.0,-91.5" fill="#ffffff"></polygon><polygon points="-13.9,-70.8 -6.5,-67.1 -6.5,-81.3 -13.9,-85.0" fill="#ffffff"></polygon><polygon points="6.5,-10.3 14.0,-14.1 14.0,-28.2 6.5,-24.5" fill="#ffffff"></polygon><polygon points="19.5,-16.9 27.0,-20.6 27.0,-34.8 19.5,-31.0" fill="#ffffff"></polygon><polygon points="32.6,-23.4 40.0,-27.1 40.0,-41.3 32.6,-37.5" fill="rgb(145,134,54)" opacity="0.55"></polygon><polygon points="6.5,-38.7 14.0,-42.4 14.0,-56.6 6.5,-52.9" fill="#ffffff"></polygon><polygon points="19.5,-45.2 27.0,-48.9 27.0,-63.1 19.5,-59.4" fill="#ffffff"></polygon><polygon points="32.6,-51.7 40.0,-55.5 40.0,-69.6 32.6,-65.9" fill="#ffffff"></polygon><polygon points="6.5,-67.1 14.0,-70.8 14.0,-85.0 6.5,-81.3" fill="#ffffff"></polygon><polygon points="19.5,-73.6 27.0,-77.3 27.0,-91.5 19.5,-87.8" fill="#ffffff"></polygon><polygon points="32.6,-80.1 40.0,-83.8 40.0,-98.0 32.6,-94.3" fill="#ffffff"></polygon>
         
       </g>
-      <g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="1.06s" fill="freeze"/><text x="0" y="-157.59315060202334" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2328">JS</text>
-      <text x="0" y="-145.59315060202334" text-anchor="middle" font-size="9.5" fill="#f1e05a" font-weight="600">8.1%</text></g>
+      <g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="1.06s" fill="freeze"/><text x="0" y="-163.0565652361697" text-anchor="middle" font-size="14.0" font-weight="700" fill="#1f2328">JS</text>
+      <text x="0" y="-147.2425408459258" text-anchor="middle" font-size="12.2" fill="#f1e05a" font-weight="600">8.1%</text></g>
     </g>
 <g clip-path="url(#cross0)"><g><g transform="scale(0.68)"><polygon points="-18.6,-22.2 53.4,13.8 28.6,26.2 -43.4,-9.8" fill="#000" opacity="0.15"/><polygon points="-40.5,11.3 -22.5,20.3 -22.5,17.3 -40.5,8.3" fill="#0b1220"/>
       <polygon points="-22.5,20.3 40.5,-11.3 40.5,-14.3 -22.5,17.3" fill="#030712"/>
@@ -69,8 +69,8 @@
         <polygon points="-40.0,-26.4 -32.5,-22.7 -32.5,-35.6 -40.0,-39.3" fill="#ffffff"></polygon><polygon points="-27.0,-19.9 -19.5,-16.2 -19.5,-29.1 -27.0,-32.8" fill="#ffffff"></polygon><polygon points="-13.9,-13.4 -6.5,-9.7 -6.5,-22.6 -13.9,-26.3" fill="rgb(149,62,105)" opacity="0.55"></polygon><polygon points="-40.0,-52.2 -32.5,-48.5 -32.5,-61.3 -40.0,-65.1" fill="rgb(149,62,105)" opacity="0.55"></polygon><polygon points="-27.0,-45.7 -19.5,-41.9 -19.5,-54.8 -27.0,-58.5" fill="#ffffff"></polygon><polygon points="-13.9,-39.2 -6.5,-35.4 -6.5,-48.3 -13.9,-52.0" fill="rgb(149,62,105)" opacity="0.55"></polygon><polygon points="-40.0,-77.9 -32.5,-74.2 -32.5,-87.1 -40.0,-90.8" fill="#ffffff"></polygon><polygon points="-27.0,-71.4 -19.5,-67.7 -19.5,-80.6 -27.0,-84.3" fill="#ffffff"></polygon><polygon points="-13.9,-64.9 -6.5,-61.2 -6.5,-74.1 -13.9,-77.8" fill="#ffffff"></polygon><polygon points="6.5,-9.7 14.0,-13.4 14.0,-26.3 6.5,-22.6" fill="rgb(119,50,84)" opacity="0.55"></polygon><polygon points="19.5,-16.2 27.0,-19.9 27.0,-32.8 19.5,-29.1" fill="#ffffff"></polygon><polygon points="32.6,-22.7 40.0,-26.4 40.0,-39.3 32.6,-35.6" fill="rgb(119,50,84)" opacity="0.55"></polygon><polygon points="6.5,-35.4 14.0,-39.2 14.0,-52.0 6.5,-48.3" fill="rgb(119,50,84)" opacity="0.55"></polygon><polygon points="19.5,-41.9 27.0,-45.7 27.0,-58.5 19.5,-54.8" fill="#ffffff"></polygon><polygon points="32.6,-48.5 40.0,-52.2 40.0,-65.1 32.6,-61.3" fill="#ffffff"><animate attributeName="opacity" values="1;0.15;1" dur="3.7s" begin="2.8s" repeatCount="indefinite"/></polygon><polygon points="6.5,-61.2 14.0,-64.9 14.0,-77.8 6.5,-74.1" fill="rgb(119,50,84)" opacity="0.55"></polygon><polygon points="19.5,-67.7 27.0,-71.4 27.0,-84.3 19.5,-80.6" fill="#ffffff"></polygon><polygon points="32.6,-74.2 40.0,-77.9 40.0,-90.8 32.6,-87.1" fill="#ffffff"><animate attributeName="opacity" values="1;0.15;1" dur="3.0s" begin="0.4s" repeatCount="indefinite"/></polygon>
         
       </g>
-      <g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="1.24s" fill="freeze"/><text x="0" y="-149.73764802616887" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2328">SCSS</text>
-      <text x="0" y="-137.73764802616887" text-anchor="middle" font-size="9.5" fill="#c6538c" font-weight="600">5.8%</text></g>
+      <g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="1.24s" fill="freeze"/><text x="0" y="-155.20106266031522" text-anchor="middle" font-size="14.0" font-weight="700" fill="#1f2328">SCSS</text>
+      <text x="0" y="-139.38703827007132" text-anchor="middle" font-size="12.2" fill="#c6538c" font-weight="600">5.8%</text></g>
     </g>
 <g><g transform="scale(0.68)"><polygon points="-4.0,-13.0 35.0,6.5 14.0,17.0 -25.0,-2.5" fill="#000" opacity="0.15"/><polygon points="-22.1,-3.9 7.9,11.1 7.9,8.1 -22.1,-6.9" fill="#0b1220"/>
       <polygon points="7.9,11.1 22.1,3.9 22.1,0.9 7.9,8.1" fill="#030712"/>
@@ -101,8 +101,8 @@
         <polygon points="-40.0,-27.1 -32.5,-23.4 -32.5,-37.7 -40.0,-41.4" fill="#ffffff"></polygon><polygon points="-27.0,-20.6 -19.5,-16.9 -19.5,-31.2 -27.0,-34.9" fill="rgb(40,86,124)" opacity="0.55"></polygon><polygon points="-13.9,-14.1 -6.5,-10.4 -6.5,-24.7 -13.9,-28.4" fill="rgb(40,86,124)" opacity="0.55"></polygon><polygon points="-40.0,-55.7 -32.5,-52.0 -32.5,-66.3 -40.0,-70.0" fill="#ffffff"></polygon><polygon points="-27.0,-49.2 -19.5,-45.5 -19.5,-59.8 -27.0,-63.5" fill="#ffffff"><animate attributeName="opacity" values="1;0.15;1" dur="3.7s" begin="0.2s" repeatCount="indefinite"/></polygon><polygon points="-13.9,-42.7 -6.5,-39.0 -6.5,-53.2 -13.9,-57.0" fill="#ffffff"></polygon><polygon points="6.5,-10.4 14.0,-14.1 14.0,-28.4 6.5,-24.7" fill="rgb(32,68,99)" opacity="0.55"></polygon><polygon points="19.5,-16.9 27.0,-20.6 27.0,-34.9 19.5,-31.2" fill="#ffffff"></polygon><polygon points="32.6,-23.4 40.0,-27.1 40.0,-41.4 32.6,-37.7" fill="rgb(32,68,99)" opacity="0.55"></polygon><polygon points="6.5,-39.0 14.0,-42.7 14.0,-57.0 6.5,-53.2" fill="#ffffff"></polygon><polygon points="19.5,-45.5 27.0,-49.2 27.0,-63.5 19.5,-59.8" fill="#ffffff"><animate attributeName="opacity" values="1;0.15;1" dur="4.5s" begin="0.3s" repeatCount="indefinite"/></polygon><polygon points="32.6,-52.0 40.0,-55.7 40.0,-70.0 32.6,-66.3" fill="rgb(32,68,99)" opacity="0.55"></polygon>
         
       </g>
-      <g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="1.42s" fill="freeze"/><text x="-7.105427357601002e-15" y="-129.6352630049584" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2328">PY</text>
-      <text x="-7.105427357601002e-15" y="-117.6352630049584" text-anchor="middle" font-size="9.5" fill="#3572a5" font-weight="600">1.7%</text></g>
+      <g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="1.42s" fill="freeze"/><text x="-7.105427357601002e-15" y="-135.09867763910475" text-anchor="middle" font-size="14.0" font-weight="700" fill="#1f2328">PY</text>
+      <text x="-7.105427357601002e-15" y="-119.28465324886085" text-anchor="middle" font-size="12.2" fill="#3572a5" font-weight="600">1.7%</text></g>
     </g>
 <g transform="translate(0.0 174.0)">
       <polygon points="10.0,-41.5 56.5,-18.3 10.0,5.0 -36.5,-18.3" fill="#000" opacity="0.12"/>
@@ -114,8 +114,8 @@
         <polygon points="-40.0,-25.6 -32.5,-21.9 -32.5,-33.2 -40.0,-36.9" fill="rgb(93,44,178)" opacity="0.55"></polygon><polygon points="-27.0,-19.1 -19.5,-15.4 -19.5,-26.7 -27.0,-30.4" fill="#ffffff"></polygon><polygon points="-13.9,-12.6 -6.5,-8.9 -6.5,-20.2 -13.9,-23.9" fill="#ffffff"></polygon><polygon points="-40.0,-48.2 -32.5,-44.4 -32.5,-55.7 -40.0,-59.4" fill="#ffffff"></polygon><polygon points="-27.0,-41.7 -19.5,-37.9 -19.5,-49.2 -27.0,-52.9" fill="#ffffff"></polygon><polygon points="-13.9,-35.1 -6.5,-31.4 -6.5,-42.7 -13.9,-46.4" fill="rgb(93,44,178)" opacity="0.55"></polygon><polygon points="6.5,-8.9 13.9,-12.6 13.9,-23.9 6.5,-20.2" fill="#ffffff"></polygon><polygon points="19.5,-15.4 27.0,-19.1 27.0,-30.4 19.5,-26.7" fill="#ffffff"><animate attributeName="opacity" values="1;0.15;1" dur="5.3s" begin="1.7s" repeatCount="indefinite"/></polygon><polygon points="32.5,-21.9 40.0,-25.6 40.0,-36.9 32.5,-33.2" fill="rgb(74,35,142)" opacity="0.55"></polygon><polygon points="6.5,-31.4 13.9,-35.1 13.9,-46.4 6.5,-42.7" fill="#ffffff"><animate attributeName="opacity" values="1;0.15;1" dur="5.6s" begin="2.4s" repeatCount="indefinite"/></polygon><polygon points="19.5,-37.9 27.0,-41.7 27.0,-52.9 19.5,-49.2" fill="rgb(74,35,142)" opacity="0.55"></polygon><polygon points="32.5,-44.4 40.0,-48.2 40.0,-59.4 32.5,-55.7" fill="#ffffff"></polygon>
         
       </g>
-      <g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="1.60s" fill="freeze"/><text x="0" y="-117.57541853309876" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2328">CSS</text>
-      <text x="0" y="-105.57541853309876" text-anchor="middle" font-size="9.5" fill="#7c3aed" font-weight="600">0.4%</text></g>
+      <g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="1.60s" fill="freeze"/><text x="0" y="-123.0388331672451" text-anchor="middle" font-size="14.0" font-weight="700" fill="#1f2328">CSS</text>
+      <text x="0" y="-107.2248087770012" text-anchor="middle" font-size="12.2" fill="#7c3aed" font-weight="600">0.4%</text></g>
     </g>
 <g transform="translate(112.5 230.3)">
       <polygon points="10.0,-41.5 56.5,-18.3 10.0,5.0 -36.5,-18.3" fill="#000" opacity="0.12"/>
@@ -127,8 +127,8 @@
         <polygon points="-40.0,-29.1 -32.5,-25.4 -32.5,-43.7 -40.0,-47.4" fill="#ffffff"></polygon><polygon points="-27.0,-22.6 -19.5,-18.9 -19.5,-37.2 -27.0,-40.9" fill="#ffffff"><animate attributeName="opacity" values="1;0.15;1" dur="3.7s" begin="1.9s" repeatCount="indefinite"/></polygon><polygon points="-13.9,-16.1 -6.5,-12.4 -6.5,-30.7 -13.9,-34.4" fill="#ffffff"><animate attributeName="opacity" values="1;0.15;1" dur="3.9s" begin="0.8s" repeatCount="indefinite"/></polygon><polygon points="6.5,-12.4 13.9,-16.1 13.9,-34.4 6.5,-30.7" fill="rgb(22,90,142)" opacity="0.55"></polygon><polygon points="19.5,-18.9 27.0,-22.6 27.0,-40.9 19.5,-37.2" fill="#ffffff"></polygon><polygon points="32.5,-25.4 40.0,-29.1 40.0,-47.4 32.5,-43.7" fill="#ffffff"><animate attributeName="opacity" values="1;0.15;1" dur="3.6s" begin="0.4s" repeatCount="indefinite"/></polygon>
         
       </g>
-      <g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="1.78s" fill="freeze"/><text x="-7.105427357601002e-15" y="-109.09005550482279" text-anchor="middle" font-size="11" font-weight="700" fill="#1f2328">DOCKER</text>
-      <text x="-7.105427357601002e-15" y="-97.09005550482279" text-anchor="middle" font-size="9.5" fill="#2496ed" font-weight="600">&lt;0.1%</text></g>
+      <g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="1.78s" fill="freeze"/><text x="-7.105427357601002e-15" y="-114.55347013896913" text-anchor="middle" font-size="14.0" font-weight="700" fill="#1f2328">DOCKER</text>
+      <text x="-7.105427357601002e-15" y="-98.73944574872523" text-anchor="middle" font-size="12.2" fill="#2496ed" font-weight="600">&lt;0.1%</text></g>
     </g>
 <g clip-path="url(#cross1)"><g><g transform="scale(0.68)"><polygon points="-18.6,-22.2 53.4,13.8 28.6,26.2 -43.4,-9.8" fill="#000" opacity="0.15"/><polygon points="-40.5,11.3 -22.5,20.3 -22.5,17.3 -40.5,8.3" fill="#0b1220"/>
       <polygon points="-22.5,20.3 40.5,-11.3 40.5,-14.3 -22.5,17.3" fill="#030712"/>
@@ -171,49 +171,49 @@
       <polygon points="9.8,2.6 23.3,-4.1 23.3,-9.1 9.8,-2.4" fill="#60a5fa"/>
       <polygon points="9.8,-15.9 23.3,-9.1 9.8,-2.4 -3.7,-9.1" fill="rgb(251,217,80)"/><rect x="20.5" y="-0.9" width="2.6" height="2.6" fill="#ef4444"/><rect x="11.5" y="3.6" width="2.6" height="2.6" fill="#ef4444"/></g><animateMotion path="M213.8 337.1 L-275.3 92.6" dur="24s" begin="-13.360429447852761s" repeatCount="indefinite"/></g>
   </g>
-  <g transform="translate(838 56)">
+  <g transform="translate(686 56)">
     <text x="0" y="0" font-size="11" font-weight="700" fill="#59636e" letter-spacing="1">DISTRICTS</text>
     <g transform="translate(0 52)">
       <circle cx="6" cy="-4" r="5" fill="#3178c6"/>
       <text x="20" y="0" font-size="12" font-weight="600" fill="#1f2328">TypeScript</text>
-      <text x="200" y="0" text-anchor="end" font-size="12" fill="#59636e">76%</text>
-      <rect x="20" y="7" width="200" height="4" rx="2" fill="#d0d7de"/>
-      <rect x="20" y="7" width="200.0" height="4" rx="2" fill="#3178c6"/>
+      <text x="170" y="0" text-anchor="end" font-size="12" fill="#59636e">76%</text>
+      <rect x="20" y="7" width="170" height="4" rx="2" fill="#d0d7de"/>
+      <rect x="20" y="7" width="170.0" height="4" rx="2" fill="#3178c6"/>
     </g><g transform="translate(0 86)">
       <circle cx="6" cy="-4" r="5" fill="#e34c26"/>
       <text x="20" y="0" font-size="12" font-weight="600" fill="#1f2328">HTML</text>
-      <text x="200" y="0" text-anchor="end" font-size="12" fill="#59636e">8.5%</text>
-      <rect x="20" y="7" width="200" height="4" rx="2" fill="#d0d7de"/>
-      <rect x="20" y="7" width="22.5" height="4" rx="2" fill="#e34c26"/>
+      <text x="170" y="0" text-anchor="end" font-size="12" fill="#59636e">8.5%</text>
+      <rect x="20" y="7" width="170" height="4" rx="2" fill="#d0d7de"/>
+      <rect x="20" y="7" width="19.1" height="4" rx="2" fill="#e34c26"/>
     </g><g transform="translate(0 120)">
       <circle cx="6" cy="-4" r="5" fill="#f1e05a"/>
       <text x="20" y="0" font-size="12" font-weight="600" fill="#1f2328">JavaScript</text>
-      <text x="200" y="0" text-anchor="end" font-size="12" fill="#59636e">8.1%</text>
-      <rect x="20" y="7" width="200" height="4" rx="2" fill="#d0d7de"/>
-      <rect x="20" y="7" width="21.5" height="4" rx="2" fill="#f1e05a"/>
+      <text x="170" y="0" text-anchor="end" font-size="12" fill="#59636e">8.1%</text>
+      <rect x="20" y="7" width="170" height="4" rx="2" fill="#d0d7de"/>
+      <rect x="20" y="7" width="18.2" height="4" rx="2" fill="#f1e05a"/>
     </g><g transform="translate(0 154)">
       <circle cx="6" cy="-4" r="5" fill="#c6538c"/>
       <text x="20" y="0" font-size="12" font-weight="600" fill="#1f2328">SCSS</text>
-      <text x="200" y="0" text-anchor="end" font-size="12" fill="#59636e">5.8%</text>
-      <rect x="20" y="7" width="200" height="4" rx="2" fill="#d0d7de"/>
-      <rect x="20" y="7" width="15.4" height="4" rx="2" fill="#c6538c"/>
+      <text x="170" y="0" text-anchor="end" font-size="12" fill="#59636e">5.8%</text>
+      <rect x="20" y="7" width="170" height="4" rx="2" fill="#d0d7de"/>
+      <rect x="20" y="7" width="13.1" height="4" rx="2" fill="#c6538c"/>
     </g><g transform="translate(0 188)">
       <circle cx="6" cy="-4" r="5" fill="#3572a5"/>
       <text x="20" y="0" font-size="12" font-weight="600" fill="#1f2328">Python</text>
-      <text x="200" y="0" text-anchor="end" font-size="12" fill="#59636e">1.7%</text>
-      <rect x="20" y="7" width="200" height="4" rx="2" fill="#d0d7de"/>
-      <rect x="20" y="7" width="4.4" height="4" rx="2" fill="#3572a5"/>
+      <text x="170" y="0" text-anchor="end" font-size="12" fill="#59636e">1.7%</text>
+      <rect x="20" y="7" width="170" height="4" rx="2" fill="#d0d7de"/>
+      <rect x="20" y="7" width="3.7" height="4" rx="2" fill="#3572a5"/>
     </g><g transform="translate(0 222)">
       <circle cx="6" cy="-4" r="5" fill="#7c3aed"/>
       <text x="20" y="0" font-size="12" font-weight="600" fill="#1f2328">CSS</text>
-      <text x="200" y="0" text-anchor="end" font-size="12" fill="#59636e">0.4%</text>
-      <rect x="20" y="7" width="200" height="4" rx="2" fill="#d0d7de"/>
+      <text x="170" y="0" text-anchor="end" font-size="12" fill="#59636e">0.4%</text>
+      <rect x="20" y="7" width="170" height="4" rx="2" fill="#d0d7de"/>
       <rect x="20" y="7" width="3.0" height="4" rx="2" fill="#7c3aed"/>
     </g><g transform="translate(0 256)">
       <circle cx="6" cy="-4" r="5" fill="#2496ed"/>
       <text x="20" y="0" font-size="12" font-weight="600" fill="#1f2328">Dockerfile</text>
-      <text x="200" y="0" text-anchor="end" font-size="12" fill="#59636e">&lt;0.1%</text>
-      <rect x="20" y="7" width="200" height="4" rx="2" fill="#d0d7de"/>
+      <text x="170" y="0" text-anchor="end" font-size="12" fill="#59636e">&lt;0.1%</text>
+      <rect x="20" y="7" width="170" height="4" rx="2" fill="#d0d7de"/>
       <rect x="20" y="7" width="3.0" height="4" rx="2" fill="#2496ed"/>
     </g>
   </g>

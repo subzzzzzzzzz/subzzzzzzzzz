@@ -3,7 +3,7 @@
 <img src="profile/banner.svg" alt="Subrahmanya Bhat A - Senior Full-Stack Engineer &#124; AI & Web Platform Architect" width="100%" />
 
 <a href="https://github.com/subzzzzzzzzz">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=640&lines=Architecting%20enterprise%20Angular%20platforms;Building%20agentic%20AI%20developer%20tooling%20(MCP%20%2B%20Agent%20Skills);Modernizing%20legacy%20apps%20with%20zero%20downtime;Shipping%20design%20systems%20at%20scale" alt="Typing tagline" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=668&lines=Architecting%20enterprise%20Angular%20platforms;Building%20agentic%20AI%20tooling%20with%20MCP%20%2B%20Agent%20Skills;Modernizing%20legacy%20apps%20with%20zero%20downtime;Shipping%20design%20systems%20at%20scale" alt="Typing tagline" />
 </a>
 
 <a href="https://subrahmanya-bhat.web.app/">
@@ -63,9 +63,9 @@ Senior Full-Stack Engineer with 8+ years of experience building large-scale ente
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/city-dark.497b531c.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/city-light.e8d83c60.svg" />
-  <img alt="Tech city of my languages: TypeScript, HTML, JavaScript and more" src="profile/city-dark.497b531c.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/city-dark.8ed2c733.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/city-light.dad696f6.svg" />
+  <img alt="Tech city of my languages: TypeScript, HTML, JavaScript and more" src="profile/city-dark.8ed2c733.svg" />
 </picture>
 </p>
 
@@ -86,7 +86,7 @@ Senior Full-Stack Engineer with 8+ years of experience building large-scale ente
 <div align="center">
 
 This <i>README</i> file is generated <b>every day</b>!<br/>
-Last refresh: 17 Dec 2026, 8:08 pm (Asia/Kolkata)
+Last refresh: 17 Dec 2026, 8:13 pm (Asia/Kolkata)
 
 <p>
   <a href="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml"><img src="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml/badge.svg?branch=main" alt="Update README build status" height="20" align="absmiddle" /></a>

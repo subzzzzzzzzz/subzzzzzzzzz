@@ -30,6 +30,13 @@ test('buildView encodes the typing lines and formats the refresh date in the con
   assert.equal(v.leetcode.total, 1);
 });
 
+test('typing box is wide enough for the longest tagline line, within sane bounds', () => {
+  const mk = lines => buildView({ timezone: 'UTC', tagline_lines: lines }, {}).typingWidth;
+  assert.equal(mk(['a']), 480);
+  assert.ok(mk(['x'.repeat(51)]) >= 51 * 12);
+  assert.equal(mk(['x'.repeat(200)]), 900);
+});
+
 test('leetcodeSvg escapes and renders', () => {
   const svg = leetcodeSvg({ total: 1, easy: 1, medium: 0, hard: 0, ranking: 1000, maxStreak: 2, badge: '<b>' }, 'u', 'light');
   assert.match(svg, /&lt;b&gt;/);

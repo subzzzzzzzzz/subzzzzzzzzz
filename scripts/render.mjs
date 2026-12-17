@@ -123,6 +123,8 @@ export function buildView(cfg, leetcode, now = new Date()) {
   return {
     ...cfg,
     typingLines: cfg.tagline_lines.map(encodeURIComponent).join(';'),
+    // The typing animation clips anything wider than its box: size the box from the longest line (Fira Code 20px = 12px per char).
+    typingWidth: Math.min(900, Math.max(480, Math.max(...cfg.tagline_lines.map(l => l.length)) * 12 + 56)),
     leetcode,
     refreshDate,
   };

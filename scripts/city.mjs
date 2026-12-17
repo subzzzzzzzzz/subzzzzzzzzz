@@ -120,6 +120,11 @@ export function citySvg(langs, theme = 'dark') {
   const frontY = (rows - 1) * K + pad + s + 0.6; // front street centre
   const gy1 = frontY + 0.6;
   const ground = [P(g0, g0), P(gx1, g0), P(gx1, gy1), P(g0, gy1)];
+  // Geometry is scaled to fit beside the legend; titles, legend and labels keep their natural size so the card
+  // matches the others (a viewBox-wide image shrunk after the fact made all of its text about 17% smaller).
+  const LEGEND_W = 190;
+  const geomW = Math.max(...ground.map(p => p[0])) - Math.min(...ground.map(p => p[0]));
+  const k = Math.min(1, (900 - 20 - LEGEND_W - 34) / geomW);
   const innerY = Array.from({ length: rows - 1 }, (_, i) => (i * K + pad + s + (i + 1) * K + pad) / 2);
   const crossX = cols >= 3 ? ((cols - 2) * K + pad + s + (cols - 1) * K + pad) / 2 : null;
   const roadCol = dark ? '#1b2540' : '#cbd5e1';
@@ -272,8 +277,8 @@ export function citySvg(langs, theme = 'dark') {
       ? `<line x1="${mid[0]}" y1="${mid[1]}" x2="${mid[0]}" y2="${mid[1] - 22}" stroke="${leftC}" stroke-width="2"/>
          <circle cx="${mid[0]}" cy="${mid[1] - 24}" r="3" fill="#ef4444"><animate attributeName="opacity" values="1;0.2;1" dur="1.4s" repeatCount="indefinite"/></circle>` : '';
     const labelY = top[0][1] - 12;
-    const label = `<text x="${mid[0]}" y="${labelY - 14}" text-anchor="middle" font-size="11" font-weight="700" fill="${c.title}">${esc(l.short)}</text>
-      <text x="${mid[0]}" y="${labelY - 2}" text-anchor="middle" font-size="9.5" fill="${base}" font-weight="600">${esc(formatPct(l.pct))}%</text>`;
+    const label = `<text x="${mid[0]}" y="${labelY - 16 / k}" text-anchor="middle" font-size="${(11.5 / k).toFixed(1)}" font-weight="700" fill="${c.title}">${esc(l.short)}</text>
+      <text x="${mid[0]}" y="${labelY - 3 / k}" text-anchor="middle" font-size="${(10 / k).toFixed(1)}" fill="${base}" font-weight="600">${esc(formatPct(l.pct))}%</text>`;
     const begin = (bi * 0.18).toFixed(2);
     return `<g transform="translate(${ox.toFixed(1)} ${oy.toFixed(1)})">
       <polygon points="${pts([A2, B2, C2, D2].map(([px, py]) => [px + 10, py + 5]))}" fill="#000" opacity="${dark ? 0.35 : 0.12}"/>
@@ -306,8 +311,8 @@ export function citySvg(langs, theme = 'dark') {
   const allX = ground.map(p => p[0]), allY = ground.map(p => p[1]);
   const minX = Math.min(...allX), maxX = Math.max(...allX);
   const minY = Math.min(...allY) - maxH - 62, maxY = Math.max(...allY) + 10;
-  const legendW = 220;
-  const W = Math.round(maxX - minX + legendW + 60), H = Math.round(maxY - minY + 40);
+  const legendW = LEGEND_W;
+  const W = 900, H = Math.round(8 + (maxY - minY) * k + 34);
 
   const legend = langs.map((l, i) => {
     const y = 52 + i * 34;
@@ -321,17 +326,17 @@ export function citySvg(langs, theme = 'dark') {
   }).join('');
 
   const names = langs.slice(0, 3).map(l => l.name).join(', ');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${Math.round((H * 900) / W)}" viewBox="0 0 ${W} ${H}" data-traffic-margin="${Number.isFinite(plan.margin) ? plan.margin.toFixed(2) : 'n/a'}" ${FONT} role="img" aria-label="Tech city: each building is a programming language and its height shows the share of my code. Top languages: ${esc(names)}.">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${H}" viewBox="0 0 900 ${H}" data-traffic-margin="${Number.isFinite(plan.margin) ? plan.margin.toFixed(2) : 'n/a'}" ${FONT} role="img" aria-label="Tech city: each building is a programming language and its height shows the share of my code. Top languages: ${esc(names)}.">
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="10" fill="${c.bg}" stroke="${c.border}"/>
   <text x="24" y="30" font-size="15" font-weight="700" fill="${c.title}">Tech city</text>
   <text x="24" y="46" font-size="11" fill="${c.text}">Each building is a language · height = share of my code</text>
   <defs>${clipDefs.join('')}</defs>
-  <g transform="translate(${(20 - minX).toFixed(1)} ${(8 - minY).toFixed(1)})">
+  <g transform="translate(20 8) scale(${k.toFixed(4)}) translate(${(-minX).toFixed(1)} ${(-minY).toFixed(1)})">
     <polygon points="${pts(ground)}" fill="${dark ? '#111a2e' : '#e2e8f0'}" stroke="${c.border}"/>
     ${road}
     ${layers.join('\n')}
   </g>
-  <g transform="translate(${W - legendW - 20} 56)">
+  <g transform="translate(${W - legendW - 24} 56)">
     <text x="0" y="0" font-size="11" font-weight="700" fill="${c.text}" letter-spacing="1">DISTRICTS</text>
     ${legend}
   </g>

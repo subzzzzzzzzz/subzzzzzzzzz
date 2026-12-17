@@ -3,7 +3,7 @@
 <img src="profile/banner.svg" alt="{{name}} - {{role}}" width="100%" />
 
 <a href="https://github.com/{{handle}}">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=640&lines={{typingLines}}" alt="Typing tagline" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width={{typingWidth}}&lines={{typingLines}}" alt="Typing tagline" />
 </a>
 
 <a href="{{links.portfolio}}">
