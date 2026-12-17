@@ -96,32 +96,25 @@ function sprite(mood) {
       return baseBody() + armLeftDown() + armRightDown() + r(9, 7, 2, 1, 'E') +
         `<g>${anim('', 'attributeName="opacity" values="1;0;1" keyTimes="0;0.9;0.95" calcMode="discrete" dur="4s"')}${eyesOpen()}</g>`;
     default: { // sleep
-      const z = [[150, 54, 14, '0s'], [162, 40, 18, '1s'], [176, 24, 22, '2s']].map(([x, y, size, begin]) =>
+      // Z's live in cell units so they scale with the sprite.
+      const z = [[16.5, 4, 1.8, '0s'], [18, 2, 2.3, '1s'], [19.5, -0.5, 2.8, '2s']].map(([x, y, size, begin]) =>
         `<text x="${x}" y="${y}" font-family="monospace" font-weight="700" font-size="${size}" fill="#94a3b8" opacity="0">Z` +
         `<animate attributeName="opacity" values="0;1;0" dur="3s" begin="${begin}" repeatCount="indefinite"/></text>`).join('');
       const body = `<g opacity="0.75">${baseBody()}${eyesClosed()}${armLeftDown()}${armRightDown()}</g>`;
-      return { z, body: bounce(body, -0.25, '3s') };
+      return z + bounce(body, -0.25, '3s');
     }
   }
 }
 
-export function mascotSvg(streaks, solved, theme = 'dark') {
+// Left-hand panel (190 x 200 user units) embedded in the LeetCode card: sprite + caption.
+export const MASCOT_PANEL_WIDTH = 190;
+
+export function mascotPanel(streaks, solved, theme = 'dark') {
   const t = THEMES[theme];
   const mood = moodFor(streaks);
   const text = mascotText(mood, streaks, solved);
-  const art = sprite(mood);
-  const body = typeof art === 'string' ? art : art.body;
-  const extras = typeof art === 'string' ? '' : art.z;
-  const label = `Pixel-art mascot, ${mood} mood: ${text.title} ${text.sub}`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="176" viewBox="0 0 460 176" shape-rendering="crispEdges" font-family="'Segoe UI',Roboto,Arial,sans-serif" role="img" aria-label="${esc(label)}">
-  <g transform="translate(20 32) scale(8)">${body}</g>
-  ${extras}
-  <polygon points="204,80 190,90 204,100" fill="${t.bg}" stroke="${t.border}"/>
-  <rect x="204.5" y="46.5" width="240" height="88" rx="10" fill="${t.bg}" stroke="${t.border}"/>
-  <rect x="204" y="82" width="2" height="16" fill="${t.bg}"/>
-  <text x="222" y="78" font-size="17" font-weight="700" fill="${t.title}">${esc(text.title)}</text>
-  <text x="222" y="101" font-size="13" fill="${t.text}">${esc(text.sub)}</text>
-  <text x="222" y="122" font-size="11" fill="${t.text}" opacity="0.8">Mood follows my LeetCode streak</text>
-</svg>
-`;
+  const markup = `<g transform="translate(35 32) scale(6)">${sprite(mood)}</g>
+  <text x="95" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="${t.title}">${esc(text.title)}</text>
+  <text x="95" y="178" text-anchor="middle" font-size="11" fill="${t.text}">${esc(text.sub)}</text>`;
+  return { mood, text, markup, label: `Pixel-art mascot (${mood}): ${text.title} ${text.sub}` };
 }

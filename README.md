@@ -12,12 +12,6 @@
   <a href="https://leetcode.com/u/Subzzzzzzzzz/"><img src="https://img.shields.io/badge/LeetCode-0F172A?style=for-the-badge&logo=leetcode&logoColor=38BDF8" alt="LeetCode" /></a>
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/mascot-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/mascot-light.svg" />
-  <img alt="Pixel-art mascot (fire): On fire! 51-day LeetCode streak" src="profile/mascot-dark.svg" width="460" />
-</picture>
-
 </div>
 
 ## 👋 About
@@ -97,7 +91,7 @@ I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/leetcode-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/leetcode-light.svg" />
-  <img alt="LeetCode stats: 160 solved" src="profile/leetcode-dark.svg" />
+  <img alt="LeetCode stats: 160 solved. Pixel-art mascot (fire): On fire! 51-day LeetCode streak" src="profile/leetcode-dark.svg" />
 </picture>
 </a>
 
@@ -108,7 +102,7 @@ I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails
 <div align="center">
 
 This <i>README</i> file is generated <b>every day</b>!<br/>
-Last refresh: 17 Dec 2026, 6:03 pm (Asia/Kolkata)
+Last refresh: 17 Dec 2026, 6:06 pm (Asia/Kolkata)
 
 <p>
   <a href="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml"><img src="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml/badge.svg?branch=main" alt="Update README build status" height="20" align="absmiddle" /></a>

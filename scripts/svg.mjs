@@ -31,25 +31,33 @@ export const THEMES = {
   light: { bg: '#ffffff', border: '#d0d7de', title: '#1f2328', text: '#59636e', easy: '#00a35c', med: '#d99a00', hard: '#d12f2b' },
 };
 
-export function leetcodeSvg(s, username, theme = 'dark') {
+// `panel` (optional) is a left-hand pixel mascot: { markup, label, width }.
+export function leetcodeSvg(s, username, theme = 'dark', panel = null) {
   const c = THEMES[theme];
   const bar = (label, count, color, y, max) => {
     const w = Math.max(4, Math.round((count / max) * 250));
     return `<text x="24" y="${y + 11}" font-size="13" fill="${c.text}">${label}</text>
-  <rect x="90" y="${y}" width="250" height="14" rx="7" fill="${c.border}"/>
-  <rect x="90" y="${y}" width="${w}" height="14" rx="7" fill="${color}"/>
-  <text x="352" y="${y + 11}" font-size="13" fill="${c.title}">${count}</text>`;
+    <rect x="90" y="${y}" width="250" height="14" rx="7" fill="${c.border}"/>
+    <rect x="90" y="${y}" width="${w}" height="14" rx="7" fill="${color}"/>
+    <text x="352" y="${y + 11}" font-size="13" fill="${c.title}">${count}</text>`;
   };
   const max = Math.max(s.easy, s.medium, s.hard, 1);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200" font-family="'Segoe UI',Roboto,Arial,sans-serif" role="img" aria-label="LeetCode ${esc(username)}: ${s.total} solved">
-  <rect x="0.5" y="0.5" width="419" height="199" rx="10" fill="${c.bg}" stroke="${c.border}"/>
-  <text x="24" y="34" font-size="16" font-weight="700" fill="${c.title}">LeetCode · ${esc(username)}</text>
-  <text x="396" y="34" text-anchor="end" font-size="22" font-weight="800" fill="${c.med}">${s.total} solved</text>
-  ${bar('Easy', s.easy, c.easy, 62, max)}
-  ${bar('Medium', s.medium, c.med, 88, max)}
-  ${bar('Hard', s.hard, c.hard, 114, max)}
-  <text x="24" y="156" font-size="12" fill="${c.text}">Rank ${Number(s.ranking).toLocaleString('en-US')} · Max streak ${s.maxStreak} days</text>
-  ${s.badge ? `<text x="24" y="178" font-size="12" fill="${c.text}">Badge: ${esc(s.badge)}</text>` : ''}
+  const offset = panel ? panel.width : 0;
+  const width = 420 + offset;
+  const label = `LeetCode ${esc(username)}: ${s.total} solved${panel ? `. ${esc(panel.label)}` : ''}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="200" viewBox="0 0 ${width} 200" font-family="'Segoe UI',Roboto,Arial,sans-serif" role="img" aria-label="${label}">
+  <rect x="0.5" y="0.5" width="${width - 1}" height="199" rx="10" fill="${c.bg}" stroke="${c.border}"/>
+  ${panel ? `<g shape-rendering="crispEdges">${panel.markup}</g>
+  <line x1="${offset}" y1="24" x2="${offset}" y2="176" stroke="${c.border}"/>` : ''}
+  <g transform="translate(${offset} 0)">
+    <text x="24" y="34" font-size="16" font-weight="700" fill="${c.title}">LeetCode · ${esc(username)}</text>
+    <text x="396" y="34" text-anchor="end" font-size="22" font-weight="800" fill="${c.med}">${s.total} solved</text>
+    ${bar('Easy', s.easy, c.easy, 62, max)}
+    ${bar('Medium', s.medium, c.med, 88, max)}
+    ${bar('Hard', s.hard, c.hard, 114, max)}
+    <text x="24" y="156" font-size="12" fill="${c.text}">Rank ${Number(s.ranking).toLocaleString('en-US')} · Max streak ${s.maxStreak} days</text>
+    ${s.badge ? `<text x="24" y="178" font-size="12" fill="${c.text}">Badge: ${esc(s.badge)}</text>` : ''}
+  </g>
 </svg>
 `;
 }

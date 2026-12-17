@@ -12,12 +12,6 @@
   <a href="{{links.leetcode}}"><img src="https://img.shields.io/badge/LeetCode-0F172A?style=for-the-badge&logo=leetcode&logoColor=38BDF8" alt="LeetCode" /></a>
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/mascot-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/mascot-light.svg" />
-  <img alt="{{mascotAlt}}" src="profile/mascot-dark.svg" width="460" />
-</picture>
-
 </div>
 
 ## 👋 About
@@ -96,7 +90,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/leetcode-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/leetcode-light.svg" />
-  <img alt="LeetCode stats: {{leetcode.total}} solved" src="profile/leetcode-dark.svg" />
+  <img alt="LeetCode stats: {{leetcode.total}} solved. {{mascotAlt}}" src="profile/leetcode-dark.svg" />
 </picture>
 </a>
 
