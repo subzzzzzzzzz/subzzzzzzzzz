@@ -31,27 +31,29 @@ export const THEMES = {
   light: { bg: '#ffffff', border: '#d0d7de', title: '#1f2328', text: '#59636e', easy: '#00a35c', med: '#d99a00', hard: '#d12f2b' },
 };
 
-// `panel` (optional) is a left-hand pixel mascot: { markup, label, width }.
-export function leetcodeSvg(s, username, theme = 'dark', panel = null) {
+// `panel` (optional) is a left-hand pixel mascot: { markup, label, width }. `width` is the full card width.
+export function leetcodeSvg(s, username, theme = 'dark', panel = null, width = null) {
   const c = THEMES[theme];
+  const offset = panel ? panel.width : 0;
+  const total = width ?? 420 + offset;
+  const cw = total - offset;           // width of the stats area
+  const barX = 90, barW = cw - barX - 70;
   const bar = (label, count, color, y, max) => {
-    const w = Math.max(4, Math.round((count / max) * 250));
+    const w = Math.max(4, Math.round((count / max) * barW));
     return `<text x="24" y="${y + 11}" font-size="13" fill="${c.text}">${label}</text>
-    <rect x="90" y="${y}" width="250" height="14" rx="7" fill="${c.border}"/>
-    <rect x="90" y="${y}" width="${w}" height="14" rx="7" fill="${color}"/>
-    <text x="352" y="${y + 11}" font-size="13" fill="${c.title}">${count}</text>`;
+    <rect x="${barX}" y="${y}" width="${barW}" height="14" rx="7" fill="${c.border}"/>
+    <rect x="${barX}" y="${y}" width="${w}" height="14" rx="7" fill="${color}"/>
+    <text x="${barX + barW + 12}" y="${y + 11}" font-size="13" fill="${c.title}">${count}</text>`;
   };
   const max = Math.max(s.easy, s.medium, s.hard, 1);
-  const offset = panel ? panel.width : 0;
-  const width = 420 + offset;
   const label = `LeetCode ${esc(username)}: ${s.total} solved${panel ? `. ${esc(panel.label)}` : ''}`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="200" viewBox="0 0 ${width} 200" font-family="'Segoe UI',Roboto,Arial,sans-serif" role="img" aria-label="${label}">
-  <rect x="0.5" y="0.5" width="${width - 1}" height="199" rx="10" fill="${c.bg}" stroke="${c.border}"/>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${total}" height="200" viewBox="0 0 ${total} 200" font-family="'Segoe UI',Roboto,Arial,sans-serif" role="img" aria-label="${label}">
+  <rect x="0.5" y="0.5" width="${total - 1}" height="199" rx="10" fill="${c.bg}" stroke="${c.border}"/>
   ${panel ? `<g shape-rendering="crispEdges">${panel.markup}</g>
   <line x1="${offset}" y1="24" x2="${offset}" y2="176" stroke="${c.border}"/>` : ''}
   <g transform="translate(${offset} 0)">
     <text x="24" y="34" font-size="16" font-weight="700" fill="${c.title}">LeetCode · ${esc(username)}</text>
-    <text x="396" y="34" text-anchor="end" font-size="22" font-weight="800" fill="${c.med}">${s.total} solved</text>
+    <text x="${cw - 24}" y="34" text-anchor="end" font-size="22" font-weight="800" fill="${c.med}">${s.total} solved</text>
     ${bar('Easy', s.easy, c.easy, 62, max)}
     ${bar('Medium', s.medium, c.med, 88, max)}
     ${bar('Hard', s.hard, c.hard, 114, max)}

@@ -321,7 +321,7 @@ export function citySvg(langs, theme = 'dark') {
   }).join('');
 
   const names = langs.slice(0, 3).map(l => l.name).join(', ');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" data-traffic-margin="${Number.isFinite(plan.margin) ? plan.margin.toFixed(2) : 'n/a'}" ${FONT} role="img" aria-label="Tech city: each building is a programming language and its height shows the share of my code. Top languages: ${esc(names)}.">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${Math.round((H * 900) / W)}" viewBox="0 0 ${W} ${H}" data-traffic-margin="${Number.isFinite(plan.margin) ? plan.margin.toFixed(2) : 'n/a'}" ${FONT} role="img" aria-label="Tech city: each building is a programming language and its height shows the share of my code. Top languages: ${esc(names)}.">
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="10" fill="${c.bg}" stroke="${c.border}"/>
   <text x="24" y="30" font-size="15" font-weight="700" fill="${c.title}">Tech city</text>
   <text x="24" y="46" font-size="11" fill="${c.text}">Each building is a language · height = share of my code</text>

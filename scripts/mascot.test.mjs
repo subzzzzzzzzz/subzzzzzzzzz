@@ -51,6 +51,7 @@ test('every mood embeds in the LeetCode card for both themes', () => {
       assert.equal((svg.match(/<g[ >]/g) || []).length, (svg.match(/<\/g>/g) || []).length);
       assert.ok(!svg.includes('undefined') && !svg.includes('NaN'));
       assert.match(svg, /width="610"/);
+      assert.match(leetcodeSvg(stats, 'u', theme, panel, 900), /width="900"/);
     }
   }
 });

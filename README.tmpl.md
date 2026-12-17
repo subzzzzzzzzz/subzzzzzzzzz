@@ -62,11 +62,13 @@
 
 <div align="center">
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/timeline-dark.svg?v={{ver.timeline-dark}}" />
   <source media="(prefers-color-scheme: light)" srcset="profile/timeline-light.svg?v={{ver.timeline-light}}" />
   <img alt="Career timeline from March 2018 to today with role changes and awards" src="profile/timeline-dark.svg?v={{ver.timeline-dark}}" />
 </picture>
+</p>
 
 </div>
 
@@ -74,24 +76,31 @@
 
 <div align="center">
 
+<p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/snake.svg" />
-  <img alt="Contribution snake" src="profile/snake-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/frame-snake-dark.svg?v={{ver.frame-snake-dark}}" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/frame-snake-light.svg?v={{ver.frame-snake-light}}" />
+  <img alt="Contribution snake" src="profile/frame-snake-dark.svg?v={{ver.frame-snake-dark}}" />
 </picture>
+</p>
 
+<p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/isocalendar-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/isocalendar-light.svg" />
-  <img alt="3D contribution calendar" src="profile/isocalendar-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/frame-isocalendar-dark.svg?v={{ver.frame-isocalendar-dark}}" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/frame-isocalendar-light.svg?v={{ver.frame-isocalendar-light}}" />
+  <img alt="3D contribution calendar" src="profile/frame-isocalendar-dark.svg?v={{ver.frame-isocalendar-dark}}" />
 </picture>
+</p>
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/city-dark.svg?v={{ver.city-dark}}" />
   <source media="(prefers-color-scheme: light)" srcset="profile/city-light.svg?v={{ver.city-light}}" />
   <img alt="{{cityAlt}}" src="profile/city-dark.svg?v={{ver.city-dark}}" />
 </picture>
+</p>
 
+<p align="center">
 <a href="{{links.leetcode}}">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/leetcode-dark.svg?v={{lcVersion.dark}}" />
@@ -99,6 +108,7 @@
   <img alt="LeetCode stats: {{leetcode.total}} solved. {{mascotAlt}}" src="profile/leetcode-dark.svg?v={{lcVersion.dark}}" />
 </picture>
 </a>
+</p>
 
 </div>
 

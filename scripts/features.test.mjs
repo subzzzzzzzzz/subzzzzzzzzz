@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { parseYm, fmtYm, timelineSvg } from './timeline.mjs';
 import { prepareLanguages, formatPct, citySvg, planTraffic } from './city.mjs';
 import { fetchLanguages } from './render.mjs';
+import { frameSvg, parseSvg, recolorForDark, CARD_WIDTH } from './frame.mjs';
 
 const career = {
   roles: [
@@ -126,4 +127,31 @@ test('vehicles in one lane share a period, so none can overtake another', () => 
     lanes.set(key, new Set([...(lanes.get(key) ?? []), dur]));
   }
   for (const [lane, durs] of lanes) assert.equal(durs.size, 1, `lane ${lane} has mixed speeds`);
+});
+
+test('cards share one width: city, timeline and framed images are all 900px wide', () => {
+  const langs = prepareLanguages([{ name: 'TypeScript', bytes: 10 }, { name: 'HTML', bytes: 3 }]);
+  assert.match(citySvg(langs, 'dark'), /^<svg[^>]* width="900"/);
+  assert.match(timelineSvg(career, 'dark', new Date('2026-01-01')), /^<svg[^>]* width="900"/);
+  const framed = frameSvg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -32 880 192" width="880" height="192"><rect width="10" height="10"/></svg>', { title: 'T', theme: 'dark' });
+  assert.match(framed, new RegExp(`^<svg[^>]* width="${CARD_WIDTH}"`));
+  assert.match(framed, /rx="10"/);
+});
+
+test('frameSvg nests the source, keeps its viewBox, scales oversize content down and escapes the title', () => {
+  const src = '<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg" width="1800" height="400"><g id="x"></g></svg>';
+  const out = frameSvg(src, { title: 'A & B', subtitle: '<x>', theme: 'light' });
+  assert.match(out, /A &amp; B/);
+  assert.match(out, /&lt;x&gt;/);
+  assert.match(out, /viewBox="0 0 1800 400"/);
+  assert.match(out, /<g id="x"><\/g>/);
+  assert.ok(balanced(out) && clean(out));
+  const { width, height } = parseSvg(src);
+  assert.deepEqual([width, height], [1800, 400]);
+  assert.throws(() => parseSvg('<div/>'), /not an SVG/);
+});
+
+test('dark recolor maps the light contribution palette to the dark one', () => {
+  const out = recolorForDark('<rect fill="#ebedf0"/><rect fill="#216e39"/><rect fill="#123456"/>');
+  assert.equal(out, '<rect fill="#161b22"/><rect fill="#39d353"/><rect fill="#123456"/>');
 });
