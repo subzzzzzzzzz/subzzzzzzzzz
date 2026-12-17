@@ -87,9 +87,9 @@ I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/frame-isocalendar-dark.svg?v=63ceaeb1" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/frame-isocalendar-light.svg?v=b1cc4acb" />
-  <img alt="3D contribution calendar" src="profile/frame-isocalendar-dark.svg?v=63ceaeb1" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/frame-isocalendar-dark.svg?v=65876537" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/frame-isocalendar-light.svg?v=fcefbbeb" />
+  <img alt="3D contribution calendar" src="profile/frame-isocalendar-dark.svg?v=65876537" />
 </picture>
 </p>
 
@@ -118,7 +118,7 @@ I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails
 <div align="center">
 
 This <i>README</i> file is generated <b>every day</b>!<br/>
-Last refresh: 17 Dec 2026, 6:44 pm (Asia/Kolkata)
+Last refresh: 17 Dec 2026, 6:45 pm (Asia/Kolkata)
 
 <p>
   <a href="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml"><img src="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml/badge.svg?branch=main" alt="Update README build status" height="20" align="absmiddle" /></a>
