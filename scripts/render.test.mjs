@@ -11,12 +11,12 @@ test('fetchLeetCode maps GraphQL response', async () => {
       submitStatsGlobal: { acSubmissionNum: [
         { difficulty: 'All', count: 9 }, { difficulty: 'Easy', count: 4 },
         { difficulty: 'Medium', count: 3 }, { difficulty: 'Hard', count: 2 } ] },
-      userCalendar: { streak: 5 },
+      userCalendar: { submissionCalendar: JSON.stringify({ 86400: 1, 172800: 2, 259200: 1, 518400: 3, 604800: 0 }) },
       badges: [{ displayName: 'B' }],
     } } }),
   });
   const r = await fetchLeetCode('x', fake);
-  assert.deepEqual(r, { total: 9, easy: 4, medium: 3, hard: 2, ranking: 10, maxStreak: 5, badge: 'B' });
+  assert.deepEqual(r, { total: 9, easy: 4, medium: 3, hard: 2, ranking: 10, maxStreak: 3, badge: 'B', activeDays: [1, 2, 3, 6] });
 });
 
 test('fetchLeetCode throws on HTTP error', async () => {

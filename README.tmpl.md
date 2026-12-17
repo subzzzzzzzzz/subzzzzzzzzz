@@ -10,8 +10,13 @@
   <a href="{{links.portfolio}}"><img src="https://img.shields.io/badge/Portfolio-0F172A?style=for-the-badge&logo=firebase&logoColor=38BDF8" alt="Portfolio" /></a>
   <a href="{{links.linkedin}}"><img src="https://img.shields.io/badge/LinkedIn-0F172A?style=for-the-badge&logo=linkedin&logoColor=38BDF8" alt="LinkedIn" /></a>
   <a href="{{links.leetcode}}"><img src="https://img.shields.io/badge/LeetCode-0F172A?style=for-the-badge&logo=leetcode&logoColor=38BDF8" alt="LeetCode" /></a>
-  <a href="mailto:{{links.email}}"><img src="https://img.shields.io/badge/Email-0F172A?style=for-the-badge&logo=gmail&logoColor=38BDF8" alt="Email" /></a>
 </p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/mascot-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/mascot-light.svg" />
+  <img alt="{{mascotAlt}}" src="profile/mascot-dark.svg" width="460" />
+</picture>
 
 </div>
 

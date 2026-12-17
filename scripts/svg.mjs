@@ -1,5 +1,5 @@
 // Small SVG generators (no external services).
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+export const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 export function bannerSvg(cfg) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="220" viewBox="0 0 1000 220" role="img" aria-label="${esc(cfg.name)} - ${esc(cfg.role)}">
@@ -26,7 +26,7 @@ export function bannerSvg(cfg) {
 `;
 }
 
-const THEMES = {
+export const THEMES = {
   dark: { bg: '#0d1117', border: '#30363d', title: '#e6edf3', text: '#9da7b3', easy: '#2cbb5d', med: '#ffb800', hard: '#ef4743' },
   light: { bg: '#ffffff', border: '#d0d7de', title: '#1f2328', text: '#59636e', easy: '#00a35c', med: '#d99a00', hard: '#d12f2b' },
 };

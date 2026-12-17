@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import Mustache from 'mustache';
 import YAML from 'yaml';
 import { bannerSvg, leetcodeSvg } from './svg.mjs';
+import { computeStreaks, moodFor, mascotText, mascotSvg } from './mascot.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const p = (...parts) => path.join(root, ...parts);
@@ -28,7 +29,7 @@ export async function fetchLeetCode(username, fetchImpl = fetch) {
   const query = `query($u:String!){matchedUser(username:$u){
     profile{ranking}
     submitStatsGlobal{acSubmissionNum{difficulty count}}
-    userCalendar{streak totalActiveDays}
+    userCalendar{submissionCalendar}
     badges{displayName}}}`;
   const res = await fetchImpl('https://leetcode.com/graphql', {
     method: 'POST',
@@ -39,11 +40,18 @@ export async function fetchLeetCode(username, fetchImpl = fetch) {
   const user = (await res.json())?.data?.matchedUser;
   if (!user) throw new Error('LeetCode user not found');
   const by = Object.fromEntries(user.submitStatsGlobal.acSubmissionNum.map(x => [x.difficulty, x.count]));
+  // submissionCalendar is a JSON string: { "<unix seconds of a UTC day>": <submission count> }
+  const calendar = JSON.parse(user.userCalendar?.submissionCalendar || '{}');
+  const activeDays = Object.entries(calendar)
+    .filter(([, count]) => count > 0)
+    .map(([ts]) => Math.floor(Number(ts) / 86_400))
+    .sort((a, b) => a - b);
   return {
     total: by.All, easy: by.Easy, medium: by.Medium, hard: by.Hard,
     ranking: user.profile.ranking,
-    maxStreak: user.userCalendar.streak,
+    maxStreak: computeStreaks(activeDays).max,
     badge: user.badges?.[0]?.displayName ?? null,
+    activeDays,
   };
 }
 
@@ -103,7 +111,14 @@ async function main() {
     await writeFile(p('profile', `leetcode-${theme}.svg`), leetcodeSvg(leetcode, cfg.leetcode.username, theme));
   }
 
-  const view = buildView(cfg, leetcode, repos);
+  // Recomputed from cached activeDays too, so a failed fetch still gets the right mood for today.
+  const streaks = computeStreaks(leetcode.activeDays ?? [], Date.now());
+  for (const theme of ['dark', 'light']) {
+    await writeFile(p('profile', `mascot-${theme}.svg`), mascotSvg(streaks, leetcode.total, theme));
+  }
+  const mood = moodFor(streaks);
+  const text = mascotText(mood, streaks, leetcode.total);
+  const view = { ...buildView(cfg, leetcode, repos), mascotAlt: `Pixel-art mascot (${mood}): ${text.title} ${text.sub}` };
   const readme = Mustache.render(await readFile(p('README.tmpl.md'), 'utf8'), view);
   await writeFile(p('README.md'), readme);
   console.log('README.md rendered');
