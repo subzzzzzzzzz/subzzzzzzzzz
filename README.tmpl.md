@@ -85,7 +85,7 @@
 
 <div align="center">
 
-This <i>README</i> file is generated <b>every day</b>!<br/>
+This <i>README</i> file is refreshed <b>twice a day</b>!<br/>
 Last refresh: {{refreshDate}}
 
 <p>

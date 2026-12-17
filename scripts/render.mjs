@@ -15,6 +15,7 @@ import { parseCalendar, giantCalendarSvg } from './giant.mjs';
 import { ctaSvg, badgeSvg } from './portfolio-card.mjs';
 import { toolkitSvg } from './toolkit.mjs';
 import { LINKEDIN, LEETCODE, BRAND } from './icons.mjs';
+import { entryOk, entryFail, annotation } from './status.mjs';
 const CARD_WIDTH = 900;
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -133,15 +134,20 @@ export function buildView(cfg, leetcode, now = new Date()) {
 async function main() {
   const cfg = YAML.parse(await readFile(p('config.yml'), 'utf8'));
   await mkdir(p('profile'), { recursive: true });
+  const startedAt = new Date();
+  const prevStatus = (await readJsonIfExists(p('profile', 'data-status.json'))) ?? {};
+  const status = {};
 
   const cachePath = p('profile', 'leetcode.json');
   let leetcode;
   try {
     leetcode = await fetchLeetCode(cfg.leetcode.username);
     await writeFile(cachePath, JSON.stringify(leetcode, null, 2));
+    status.leetcode = entryOk(startedAt);
   } catch (e) {
-    console.warn(`LeetCode fetch failed (${e.message}); using cached data`);
+    console.log(annotation('warning', `LeetCode fetch failed (${e.message}); showing cached data`));
     leetcode = (await readJsonIfExists(cachePath)) ?? FALLBACK_LEETCODE;
+    status.leetcode = entryFail(prevStatus.leetcode, startedAt, e);
   }
 
   await writeFile(p('profile', 'banner.svg'), bannerSvg(cfg));
@@ -163,9 +169,11 @@ async function main() {
     rawLangs = await fetchLanguages(cfg.handle, process.env.GITHUB_TOKEN);
     if (rawLangs.length === 0) throw new Error('no language data');
     await writeFile(langCache, JSON.stringify(rawLangs, null, 2));
+    status.languages = entryOk(startedAt);
   } catch (e) {
-    console.warn(`Language fetch failed (${e.message}); using cached data`);
+    console.log(annotation('warning', `Language fetch failed (${e.message}); showing cached data`));
     rawLangs = (await readJsonIfExists(langCache)) ?? FALLBACK_LANGUAGES;
+    status.languages = entryFail(prevStatus.languages, startedAt, e);
   }
   const languages = prepareLanguages(rawLangs, cfg.city?.max_languages ?? 7);
 
@@ -181,6 +189,14 @@ async function main() {
   // (profile/isocalendar-dark.svg, produced by the Generate Stats workflow). If it is unavailable, keep the last good one.
   const calRaw = await readFile(p('profile', 'isocalendar-dark.svg'), 'utf8').catch(() => null);
   const calendar = calRaw ? parseCalendar(calRaw) : null;
+  const calMeta = await readJsonIfExists(p('profile', 'calendar-meta.json'));
+  if (calendar?.days.length && calMeta?.generatedAt) {
+    status.calendar = entryOk(startedAt, new Date(calMeta.generatedAt));
+  } else {
+    const why = !calRaw ? 'profile/isocalendar-dark.svg is missing' : !calendar.days.length ? 'no days could be read from the calendar image' : 'profile/calendar-meta.json is missing';
+    console.log(annotation('warning', `Calendar data problem: ${why}`));
+    status.calendar = entryFail(prevStatus.calendar, startedAt, why);
+  }
   for (const theme of ['dark', 'light']) {
     if (calendar?.days.length) {
       versions[`calendar-${theme}`] = await publishSvg(p('profile'), `calendar-${theme}`, giantCalendarSvg(calendar, theme));
@@ -200,6 +216,10 @@ async function main() {
   versions['badge-leetcode'] = await publishSvg(p('profile'), 'badge-leetcode', badgeSvg('LeetCode', LEETCODE, BRAND.leetcode));
   const cityAlt = `Tech city of my languages: ${languages.slice(0, 3).map(l => l.name).join(', ')} and more`;
 
+  // Only the refresh workflow records status, so a local test run (which may be rate limited) never commits a misleading file.
+  if (process.env.GITHUB_ACTIONS || process.env.WRITE_STATUS) {
+    await writeFile(p('profile', 'data-status.json'), JSON.stringify({ generatedAt: startedAt.toISOString(), ...status }, null, 2) + '\n');
+  }
   const view = { ...buildView(cfg, leetcode), mascotAlt: mascot.label, lcVersion: versions, ver: versions, cityAlt };
   const readme = Mustache.render(await readFile(p('README.tmpl.md'), 'utf8'), view);
   await writeFile(p('README.md'), readme);
