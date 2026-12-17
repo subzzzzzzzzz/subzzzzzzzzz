@@ -87,9 +87,9 @@ I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/frame-isocalendar-dark.svg?v=65876537" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/frame-isocalendar-light.svg?v=fcefbbeb" />
-  <img alt="3D contribution calendar" src="profile/frame-isocalendar-dark.svg?v=65876537" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/frame-isocalendar-dark.svg?v=e4d1dc6e" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/frame-isocalendar-light.svg?v=9d08b965" />
+  <img alt="3D contribution calendar" src="profile/frame-isocalendar-dark.svg?v=e4d1dc6e" />
 </picture>
 </p>
 

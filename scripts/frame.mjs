@@ -30,12 +30,20 @@ export function parseSvg(source) {
   return { width, height, viewBox: vb ?? [0, 0, width, height], inner: source.slice(m.index + m[0].length, end) };
 }
 
+/** The calendar generator prints its own blue "Contributions calendar" heading; our card already has a title. */
+export const stripCalendarTitle = svg => svg.replace(/<h2 class="field">[\s\S]*?<\/h2>/, '');
+
 export const outlineEmptyForLight = svg => svg.replace(/fill="#ebedf0"/gi, 'fill="#ebedf0" stroke="#d0d7de" stroke-width="0.12"');
 
-export function frameSvg(source, { title, subtitle, theme = 'dark', recolor = false, maxScale = 1 }) {
+export function frameSvg(source, { title, subtitle, theme = 'dark', recolor = false, maxScale = 1, prepare = x => x, cropBottom = 0 }) {
   const c = THEMES[theme];
-  const raw = !recolor ? source : theme === 'dark' ? recolorForDark(source) : outlineEmptyForLight(source);
-  const { width, height, viewBox, inner } = parseSvg(raw);
+  const prepared = prepare(source);
+  const raw = !recolor ? prepared : theme === 'dark' ? recolorForDark(prepared) : outlineEmptyForLight(prepared);
+  const parsed = parseSvg(raw);
+  const { width, inner } = parsed;
+  // Optionally drop empty space at the bottom of the source (in source units) by shrinking its viewBox.
+  const height = parsed.height - cropBottom;
+  const viewBox = [parsed.viewBox[0], parsed.viewBox[1], parsed.viewBox[2], parsed.viewBox[3] - cropBottom];
   const pad = 24;
   const scale = Math.min(maxScale, (CARD_WIDTH - pad * 2) / width);
   const w = width * scale, h = height * scale;

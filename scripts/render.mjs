@@ -11,7 +11,7 @@ import { bannerSvg, leetcodeSvg } from './svg.mjs';
 import { computeStreaks, mascotPanel, MASCOT_PANEL_WIDTH } from './mascot.mjs';
 import { citySvg, prepareLanguages } from './city.mjs';
 import { timelineSvg } from './timeline.mjs';
-import { frameSvg, CARD_WIDTH } from './frame.mjs';
+import { frameSvg, stripCalendarTitle, CARD_WIDTH } from './frame.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const p = (...parts) => path.join(root, ...parts);
@@ -180,7 +180,7 @@ async function main() {
     for (const theme of ['dark', 'light']) {
       const raw = await readFile(p('profile', `${source(theme)}.svg`), 'utf8').catch(() => null);
       if (!raw) { console.warn(`profile/${source(theme)}.svg missing (run the Generate Stats workflow); skipping frame`); continue; }
-      const out = frameSvg(raw, { title, subtitle, theme, recolor, maxScale });
+      const out = frameSvg(raw, { title, subtitle, theme, recolor, maxScale, prepare: name === 'isocalendar' ? stripCalendarTitle : undefined, cropBottom: name === 'isocalendar' ? 50 : 0 });
       await writeFile(p('profile', `frame-${name}-${theme}.svg`), out);
       versions[`frame-${name}-${theme}`] = hash(out);
     }

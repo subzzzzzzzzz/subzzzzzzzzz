@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { parseYm, fmtYm, timelineSvg } from './timeline.mjs';
 import { prepareLanguages, formatPct, citySvg, planTraffic } from './city.mjs';
 import { fetchLanguages } from './render.mjs';
-import { frameSvg, parseSvg, recolorForDark, outlineEmptyForLight, CARD_WIDTH } from './frame.mjs';
+import { frameSvg, parseSvg, recolorForDark, outlineEmptyForLight, stripCalendarTitle, CARD_WIDTH } from './frame.mjs';
 
 const career = {
   roles: [
@@ -171,4 +171,22 @@ test('light theme outlines empty days without recoloring them', () => {
   const out = outlineEmptyForLight('<path fill="#ebedf0"/><path fill="#216e39"/>');
   assert.match(out, /fill="#ebedf0" stroke="#d0d7de"/);
   assert.match(out, /fill="#216e39"\/>/);
+});
+
+test('the generator\'s own blue heading is removed but the stats rows stay', () => {
+  const src = '<section><h2 class="field"><svg><path/></svg> Contributions calendar </h2><h3 class="field">Commits streaks</h3><div class="field">Current streak 24 days</div></section>';
+  const out = stripCalendarTitle(src);
+  assert.ok(!out.includes('Contributions calendar'));
+  assert.match(out, /Commits streaks/);
+  assert.match(out, /Current streak 24 days/);
+  assert.equal(stripCalendarTitle('no heading here'), 'no heading here');
+});
+
+test('cropBottom shrinks the framed height and the nested viewBox together', () => {
+  const src = '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="330"><g></g></svg>';
+  const full = frameSvg(src, { title: 'T', theme: 'dark', maxScale: 1 });
+  const cropped = frameSvg(src, { title: 'T', theme: 'dark', maxScale: 1, cropBottom: 50 });
+  const h = svg => Number(/^<svg[^>]* height="(\d+)"/.exec(svg)[1]);
+  assert.equal(h(full) - h(cropped), 50);
+  assert.match(cropped, /viewBox="0 0 480 280"/);
 });
