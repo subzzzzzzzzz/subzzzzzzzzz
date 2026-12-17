@@ -94,9 +94,9 @@ I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/city-dark.svg?v=c78ff667" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/city-light.svg?v=88f20c77" />
-  <img alt="Tech city of my languages: TypeScript, HTML, SCSS and more" src="profile/city-dark.svg?v=c78ff667" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/city-dark.svg?v=151bb9c9" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/city-light.svg?v=4f1b176c" />
+  <img alt="Tech city of my languages: TypeScript, HTML, SCSS and more" src="profile/city-dark.svg?v=151bb9c9" />
 </picture>
 
 <a href="https://leetcode.com/u/Subzzzzzzzzz/">
@@ -114,7 +114,7 @@ I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails
 <div align="center">
 
 This <i>README</i> file is generated <b>every day</b>!<br/>
-Last refresh: 17 Dec 2026, 6:26 pm (Asia/Kolkata)
+Last refresh: 17 Dec 2026, 6:28 pm (Asia/Kolkata)
 
 <p>
   <a href="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml"><img src="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml/badge.svg?branch=main" alt="Update README build status" height="20" align="absmiddle" /></a>

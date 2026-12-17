@@ -75,8 +75,9 @@ export function citySvg(langs, theme = 'dark') {
   // ground + streets
   const g0 = -0.6;
   const gx1 = (cols - 1) * K + pad + s + 0.6;
-  const frontY = (rows - 1) * K + pad + s + 0.5; // front street centre
-  const gy1 = frontY + 0.5;
+  const ROAD = 0.3; // road half-width
+  const frontY = (rows - 1) * K + pad + s + 0.6; // front street centre
+  const gy1 = frontY + 0.6;
   const ground = [P(g0, g0), P(gx1, g0), P(gx1, gy1), P(g0, gy1)];
   const innerY = Array.from({ length: rows - 1 }, (_, i) => (i * K + pad + s + (i + 1) * K + pad) / 2);
   const crossX = cols >= 3 ? ((cols - 2) * K + pad + s + (cols - 1) * K + pad) / 2 : null;
@@ -85,9 +86,9 @@ export function citySvg(langs, theme = 'dark') {
   const band = (x0, y0, x1, y1) => `<polygon points="${pts([P(x0, y0), P(x1, y0), P(x1, y1), P(x0, y1)])}" fill="${roadCol}"/>`;
   const dash = (x0, y0, x1, y1) => `<line x1="${P(x0, y0)[0]}" y1="${P(x0, y0)[1]}" x2="${P(x1, y1)[0]}" y2="${P(x1, y1)[1]}" stroke="${dashCol}" stroke-dasharray="6 6"/>`;
   const road = [
-    ...innerY.flatMap(y => [band(g0, y - 0.2, gx1, y + 0.2), dash(g0, y, gx1, y)]),
-    band(g0, frontY - 0.2, gx1, frontY + 0.2), dash(g0, frontY, gx1, frontY),
-    ...(crossX === null ? [] : [band(crossX - 0.2, g0, crossX + 0.2, gy1), dash(crossX, g0, crossX, gy1)]),
+    ...innerY.flatMap(y => [band(g0, y - ROAD, gx1, y + ROAD), dash(g0, y, gx1, y)]),
+    band(g0, frontY - ROAD, gx1, frontY + ROAD), dash(g0, frontY, gx1, frontY),
+    ...(crossX === null ? [] : [band(crossX - ROAD, g0, crossX + ROAD, gy1), dash(crossX, g0, crossX, gy1)]),
   ].join('');
 
   /* ------------------------------------------------------------ vehicles */
@@ -101,6 +102,7 @@ export function citySvg(langs, theme = 'dark') {
   };
   // part along the travel axis: lo..hi (length), width w; maps to x/y depending on axis
   const along = (axis, lo, hi, w) => (axis === 'x' ? [lo, -w / 2, hi, w / 2] : [-w / 2, lo, w / 2, hi]);
+  const VS = 0.68; // vehicle scale
   const vehicle = ({ axis, sign, kind, color }) => {
     const glass = dark ? ['#1e3a5f', '#16304f'] : ['#93c5fd', '#60a5fa'];
     const body = [mix(color, 0.25), shade(color, 0.85), shade(color, 0.6)];
@@ -137,23 +139,32 @@ export function citySvg(langs, theme = 'dark') {
       return `<rect x="${(px - 1.3).toFixed(1)}" y="${(py - 1.3).toFixed(1)}" width="2.6" height="2.6" fill="${lc}"/>`;
     };
     parts.push(lamp(-w2), lamp(w2));
-    return `<g>${parts.join('')}</g>`;
+    return `<g transform="scale(${VS})">${parts.join('')}</g>`;
   };
   const drive = (v, from, to, dur, offset) => {
     const d = `M${P(...from).map(n => n.toFixed(1)).join(' ')} L${P(...to).map(n => n.toFixed(1)).join(' ')}`;
     return `<g>${vehicle(v)}<animateMotion path="${d}" dur="${dur}s" begin="-${offset}s" repeatCount="indefinite"/></g>`;
   };
-  const lane = 0.085;
-  const backCars = [
-    ...innerY.flatMap((y, i) => [
-      drive({ axis: 'x', sign: 1, kind: 'car', color: '#fbbf24' }, [g0, y + lane], [gx1, y + lane], 11, 2 + i),
-      drive({ axis: 'x', sign: -1, kind: 'car', color: '#f87171' }, [gx1, y - lane], [g0, y - lane], 14, 7),
-    ]),
-    ...(crossX === null ? [] : [
-      drive({ axis: 'y', sign: 1, kind: 'bus', color: '#34d399' }, [crossX + lane, g0], [crossX + lane, gy1], 15, 4),
-      drive({ axis: 'y', sign: -1, kind: 'car', color: '#a78bfa' }, [crossX - lane, gy1], [crossX - lane, g0], 12, 9),
-    ]),
+  const lane = 0.13; // lane centre offset: oncoming vehicles never overlap
+  const innerCars = i => [
+    drive({ axis: 'x', sign: 1, kind: 'car', color: '#fbbf24' }, [g0, innerY[i] + lane], [gx1, innerY[i] + lane], 11, 2 + i),
+    drive({ axis: 'x', sign: -1, kind: 'car', color: '#f87171' }, [gx1, innerY[i] - lane], [g0, innerY[i] - lane], 14, 7),
   ].join('');
+  const crossCars = () => crossX === null ? '' : [
+    drive({ axis: 'y', sign: 1, kind: 'bus', color: '#34d399' }, [crossX + lane, g0], [crossX + lane, gy1], 15, 4),
+    drive({ axis: 'y', sign: -1, kind: 'car', color: '#a78bfa' }, [crossX - lane, gy1], [crossX - lane, g0], 12, 9),
+  ].join('');
+  // The cross street runs front-to-back through every building row, so it is painted in slices: slice r is
+  // clipped to row r's band and drawn after that row's left-hand buildings but before the right-hand column,
+  // which is nearer the viewer and therefore must cover the traffic.
+  const clipDefs = [];
+  const crossSlice = r => {
+    const lo = r === 0 ? g0 - 1 : innerY[r - 1];
+    const hi = r === rows - 1 ? gy1 + 1 : innerY[r];
+    const id = `cross${r}`;
+    clipDefs.push(`<clipPath id="${id}"><polygon points="${pts([P(crossX - 1, lo), P(crossX + 1, lo), P(crossX + 1, hi), P(crossX - 1, hi)])}"/></clipPath>`);
+    return `<g clip-path="url(#${id})">${crossCars()}</g>`;
+  };
   const frontCars = [
     drive({ axis: 'x', sign: 1, kind: 'truck', color: '#38bdf8' }, [g0, frontY + lane], [gx1, frontY + lane], 16, 3),
     drive({ axis: 'x', sign: -1, kind: 'car', color: '#fb923c' }, [gx1, frontY - lane], [g0, frontY - lane], 12, 5),
@@ -211,12 +222,18 @@ export function citySvg(langs, theme = 'dark') {
       <g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="${(bi * 0.18 + 0.7).toFixed(2)}s" fill="freeze"/>${label}</g>
     </g>`;
   };
-  // row-major painter order (back row first); back-street traffic after row 0, front-street traffic last
-  const built = cells.map((l, i) => ({ gy: l.gy, svg: makeBuilding(l, i) }));
+  // Painter order, back to front: each row's buildings, then the traffic that is nearer than that row but
+  // farther than the next one (inner street i sits between row i and row i+1), front street last.
+  const built = cells.map((l, i) => ({ gx: l.gx, gy: l.gy, svg: makeBuilding(l, i) }));
   const layers = [];
   for (let r = 0; r < rows; r++) {
-    layers.push(...built.filter(b => b.gy === r).map(b => b.svg));
-    if (r === 0) layers.push(backCars);
+    const row = built.filter(b => b.gy === r);
+    if (crossX === null) {
+      layers.push(...row.map(b => b.svg));
+    } else {
+      layers.push(...row.filter(b => b.gx < cols - 1).map(b => b.svg), crossSlice(r), ...row.filter(b => b.gx === cols - 1).map(b => b.svg));
+    }
+    if (r < rows - 1) layers.push(innerCars(r));
   }
   layers.push(frontCars);
 
@@ -242,6 +259,7 @@ export function citySvg(langs, theme = 'dark') {
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="10" fill="${c.bg}" stroke="${c.border}"/>
   <text x="24" y="30" font-size="15" font-weight="700" fill="${c.title}">Tech city</text>
   <text x="24" y="46" font-size="11" fill="${c.text}">Each building is a language · height = share of my code</text>
+  <defs>${clipDefs.join('')}</defs>
   <g transform="translate(${(20 - minX).toFixed(1)} ${(8 - minY).toFixed(1)})">
     <polygon points="${pts(ground)}" fill="${dark ? '#111a2e' : '#e2e8f0'}" stroke="${c.border}"/>
     ${road}

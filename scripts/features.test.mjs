@@ -91,3 +91,15 @@ test('city escapes tiny percentages so the SVG stays well-formed', () => {
     assert.match(svg, /&lt;0\.1%/);
   }
 });
+
+test('cross-street traffic is sliced per building row so buildings can cover it', () => {
+  const mk = n => prepareLanguages(Array.from({ length: n }, (_, i) => ({ name: ['TypeScript', 'HTML', 'SCSS', 'Python', 'Go', 'Rust', 'Dart'][i], bytes: 100 - i * 10 })), 7);
+  const count = (svg, re) => (svg.match(re) || []).length;
+  const seven = citySvg(mk(7), 'dark'); // 2 rows, cross street present
+  assert.equal(count(seven, /<clipPath /g), 2);
+  assert.equal(count(seven, /clip-path="url\(#cross\d\)"/g), 2);
+  const two = citySvg(mk(2), 'dark'); // fewer than 3 columns: no cross street
+  assert.equal(count(two, /<clipPath /g), 0);
+  // vehicles are scaled down and oncoming lanes are far enough apart
+  assert.match(seven, /transform="scale\(0\.68\)"/);
+});
