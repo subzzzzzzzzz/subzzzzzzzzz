@@ -78,17 +78,9 @@
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/frame-snake-dark.{{ver.frame-snake-dark}}.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/frame-snake-light.{{ver.frame-snake-light}}.svg" />
-  <img alt="Contribution snake" src="profile/frame-snake-dark.{{ver.frame-snake-dark}}.svg" />
-</picture>
-</p>
-
-<p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/frame-isocalendar-dark.{{ver.frame-isocalendar-dark}}.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/frame-isocalendar-light.{{ver.frame-isocalendar-light}}.svg" />
-  <img alt="3D contribution calendar" src="profile/frame-isocalendar-dark.{{ver.frame-isocalendar-dark}}.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/calendar-dark.{{ver.calendar-dark}}.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/calendar-light.{{ver.calendar-light}}.svg" />
+  <img alt="3D contribution calendar: a giant stomping through my daily contributions" src="profile/calendar-dark.{{ver.calendar-dark}}.svg" />
 </picture>
 </p>
 

@@ -2,11 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseYm, fmtYm, timelineSvg } from './timeline.mjs';
 import { prepareLanguages, formatPct, citySvg, planTraffic } from './city.mjs';
-import { fetchLanguages, publishSvg } from './render.mjs';
+import { giantCalendarSvg } from './giant.mjs';
+import { fetchLanguages, publishSvg, latestVersion, removeLegacy } from './render.mjs';
 import { mkdtemp, writeFile, readdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { frameSvg, parseSvg, recolorForDark, outlineEmptyForLight, stripCalendarTitle, CARD_WIDTH } from './frame.mjs';
 
 const career = {
   roles: [
@@ -132,66 +132,12 @@ test('vehicles in one lane share a period, so none can overtake another', () => 
   for (const [lane, durs] of lanes) assert.equal(durs.size, 1, `lane ${lane} has mixed speeds`);
 });
 
-test('cards share one width: city, timeline and framed images are all 900px wide', () => {
+test('cards share one width: city, timeline and calendar are all 900px wide', () => {
   const langs = prepareLanguages([{ name: 'TypeScript', bytes: 10 }, { name: 'HTML', bytes: 3 }]);
   assert.match(citySvg(langs, 'dark'), /^<svg[^>]* width="900"/);
   assert.match(timelineSvg(career, 'dark', new Date('2026-01-01')), /^<svg[^>]* width="900"/);
-  const framed = frameSvg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -32 880 192" width="880" height="192"><rect width="10" height="10"/></svg>', { title: 'T', theme: 'dark' });
-  assert.match(framed, new RegExp(`^<svg[^>]* width="${CARD_WIDTH}"`));
-  assert.match(framed, /rx="10"/);
-});
-
-test('frameSvg nests the source, keeps its viewBox, scales oversize content down and escapes the title', () => {
-  const src = '<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg" width="1800" height="400"><g id="x"></g></svg>';
-  const out = frameSvg(src, { title: 'A & B', subtitle: '<x>', theme: 'light' });
-  assert.match(out, /A &amp; B/);
-  assert.match(out, /&lt;x&gt;/);
-  assert.match(out, /viewBox="0 0 1800 400"/);
-  assert.match(out, /<g id="x"><\/g>/);
-  assert.ok(balanced(out) && clean(out));
-  const { width, height } = parseSvg(src);
-  assert.deepEqual([width, height], [1800, 400]);
-  assert.throws(() => parseSvg('<div/>'), /not an SVG/);
-});
-
-test('dark recolor keeps empty days visible (slate tile + outline) and brightens activity levels', () => {
-  const out = recolorForDark('<path fill="#ebedf0" d="M0"/><rect fill="#216e39"/><rect fill="#9be9a8"/><rect fill="#123456"/>');
-  assert.match(out, /fill="#2d333b" stroke="#0d1117"/);
-  assert.match(out, /fill="#56d364"/);
-  assert.match(out, /fill="#196c2e"/);
-  assert.match(out, /fill="#123456"/);
-  assert.ok(!/#ebedf0/i.test(out));
-});
-
-test('frameSvg can scale small images up (maxScale) but never past the card width', () => {
-  const src = '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="330"><g></g></svg>';
-  assert.match(frameSvg(src, { title: 'T', theme: 'dark', maxScale: 1.75 }), /<svg x="30\.0" y="56" width="840\.0" height="577\.5"/);
-  assert.match(frameSvg(src, { title: 'T', theme: 'dark', maxScale: 10 }), /width="852\.0"/);
-  assert.match(frameSvg(src, { title: 'T', theme: 'dark' }), /width="480\.0"/);
-});
-
-test('light theme outlines empty days without recoloring them', () => {
-  const out = outlineEmptyForLight('<path fill="#ebedf0"/><path fill="#216e39"/>');
-  assert.match(out, /fill="#ebedf0" stroke="#d0d7de"/);
-  assert.match(out, /fill="#216e39"\/>/);
-});
-
-test('the generator\'s own blue heading is removed but the stats rows stay', () => {
-  const src = '<section><h2 class="field"><svg><path/></svg> Contributions calendar </h2><h3 class="field">Commits streaks</h3><div class="field">Current streak 24 days</div></section>';
-  const out = stripCalendarTitle(src);
-  assert.ok(!out.includes('Contributions calendar'));
-  assert.match(out, /Commits streaks/);
-  assert.match(out, /Current streak 24 days/);
-  assert.equal(stripCalendarTitle('no heading here'), 'no heading here');
-});
-
-test('cropBottom shrinks the framed height and the nested viewBox together', () => {
-  const src = '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="330"><g></g></svg>';
-  const full = frameSvg(src, { title: 'T', theme: 'dark', maxScale: 1 });
-  const cropped = frameSvg(src, { title: 'T', theme: 'dark', maxScale: 1, cropBottom: 50 });
-  const h = svg => Number(/^<svg[^>]* height="(\d+)"/.exec(svg)[1]);
-  assert.equal(h(full) - h(cropped), 50);
-  assert.match(cropped, /viewBox="0 0 480 280"/);
+  const cal = { days: Array.from({ length: 14 }, (_, i) => ({ level: i % 3 ? 2 : 0, h: i % 3 ? 1 : 0 })), stats: {} };
+  assert.match(giantCalendarSvg(cal, 'dark'), /^<svg[^>]* width="900"/);
 });
 
 test('publishSvg puts the content hash in the filename and removes stale copies', async () => {
@@ -207,4 +153,22 @@ test('publishSvg puts the content hash in the filename and removes stale copies'
   assert.notEqual(h1, h2);
   assert.deepEqual((await readdir(dir)).filter(f => f.startsWith('city-dark')), [`city-dark.${h2}.svg`]);
   assert.equal(await publishSvg(dir, 'city-dark', '<svg>b</svg>'), h2); // idempotent
+});
+
+test('latestVersion finds the published hash for a base name, or undefined', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'ver-'));
+  await writeFile(path.join(dir, 'calendar-dark.abcdef12.svg'), 'x');
+  await writeFile(path.join(dir, 'calendar-light.12345678.svg'), 'x');
+  assert.equal(await latestVersion(dir, 'calendar-dark'), 'abcdef12');
+  assert.equal(await latestVersion(dir, 'calendar-light'), '12345678');
+  assert.equal(await latestVersion(dir, 'city-dark'), undefined);
+});
+
+test('removeLegacy deletes the retired snake and framed-calendar files but nothing else', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'leg-'));
+  const legacy = ['snake.svg', 'snake-dark.svg', 'frame-snake-dark.svg', 'frame-snake-light.0a1b2c3d.svg', 'frame-isocalendar-dark.deadbeef.svg', 'frame-isocalendar-light.svg', 'isocalendar-light.svg'];
+  const keep = ['isocalendar-dark.svg', 'calendar-dark.abcdef12.svg', 'city-dark.abcdef12.svg', 'leetcode.json', 'languages.json'];
+  for (const f of [...legacy, ...keep]) await writeFile(path.join(dir, f), 'x');
+  await removeLegacy(dir);
+  assert.deepEqual((await readdir(dir)).sort(), [...keep].sort());
 });

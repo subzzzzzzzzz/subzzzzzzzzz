@@ -79,25 +79,17 @@ I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/frame-snake-dark.987fdc45.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/frame-snake-light.fccf9086.svg" />
-  <img alt="Contribution snake" src="profile/frame-snake-dark.987fdc45.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/calendar-dark.c25005e2.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/calendar-light.e24ef18d.svg" />
+  <img alt="3D contribution calendar: a giant stomping through my daily contributions" src="profile/calendar-dark.c25005e2.svg" />
 </picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/frame-isocalendar-dark.d9a065e3.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/frame-isocalendar-light.d4512ba2.svg" />
-  <img alt="3D contribution calendar" src="profile/frame-isocalendar-dark.d9a065e3.svg" />
-</picture>
-</p>
-
-<p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/city-dark.c7970509.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/city-light.6435342e.svg" />
-  <img alt="Tech city of my languages: TypeScript, HTML, SCSS and more" src="profile/city-dark.c7970509.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/city-dark.497b531c.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/city-light.e8d83c60.svg" />
+  <img alt="Tech city of my languages: TypeScript, HTML, JavaScript and more" src="profile/city-dark.497b531c.svg" />
 </picture>
 </p>
 
@@ -118,7 +110,7 @@ I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails
 <div align="center">
 
 This <i>README</i> file is generated <b>every day</b>!<br/>
-Last refresh: 17 Dec 2026, 6:51 pm (Asia/Kolkata)
+Last refresh: 17 Dec 2026, 7:32 pm (Asia/Kolkata)
 
 <p>
   <a href="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml"><img src="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml/badge.svg?branch=main" alt="Update README build status" height="20" align="absmiddle" /></a>

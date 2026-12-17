@@ -19,16 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Contribution snake
-        uses: Platane/snk/svg-only@v3
-        continue-on-error: true
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            profile/snake.svg
-            profile/snake-dark.svg?palette=github-dark
-
-      - name: 3D contribution calendar (dark)
+      - name: Contribution data (3D calendar generator, used as the data source for our own drawing)
         uses: lowlighter/metrics@v3.34
         continue-on-error: true
         with:
@@ -43,24 +34,10 @@ jobs:
           output_action: none
           committer_token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: 3D contribution calendar (light)
-        uses: lowlighter/metrics@v3.34
-        continue-on-error: true
-        with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          user: ${{ github.repository_owner }}
-          template: classic
-          base: ''
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: full-year
-          filename: isocalendar-light.svg
-          output_action: none
-          committer_token: ${{ secrets.GITHUB_TOKEN }}
-
       - name: Collect metrics renders
         run: |
           ls -la /metrics_renders || true
-          for f in isocalendar-dark isocalendar-light; do
+          for f in isocalendar-dark; do
             if [ -f "/metrics_renders/$f.svg" ]; then
               cp "/metrics_renders/$f.svg" "profile/$f.svg"
             else
@@ -73,7 +50,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Frame the generated images and refresh the README
+      - name: Redraw the profile images and refresh the README
         run: npm run render
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
