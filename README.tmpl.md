@@ -70,12 +70,6 @@
 
 </div>
 
-## 🏆 Highlights
-
-{{#highlights}}
-- {{{.}}}
-{{/highlights}}
-
 ## 📊 Activity
 
 <div align="center">

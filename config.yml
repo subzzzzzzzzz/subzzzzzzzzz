@@ -66,10 +66,6 @@ projects:
     blurb: Offline-capable multi-tenant B2B PWA integrated with SAP ERP, used by global manufacturers.
     tags: [Angular, PWA, Service Workers, Angular Material]
 
-highlights:
-  - "🏆 Player of the Series, Q1 2025-26 and Q4 2023-24 (Sacumen)"
-  - "🏅 Player of the Month, Feb 2024 (Sacumen)"
-  - "⭐ SpotOn Mastermind (Aug 2022) and A Team (May 2022) (LTIMindtree)"
 
 # Your public GitHub repos to feature (fetched live for stars/language). Leave empty to hide.
 featured_repos: []

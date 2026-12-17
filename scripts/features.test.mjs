@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseYm, fmtYm, timelineSvg } from './timeline.mjs';
-import { prepareLanguages, formatPct, citySvg } from './city.mjs';
+import { prepareLanguages, formatPct, citySvg, planTraffic } from './city.mjs';
 import { fetchLanguages } from './render.mjs';
 
 const career = {
@@ -102,4 +102,28 @@ test('cross-street traffic is sliced per building row so buildings can cover it'
   assert.equal(count(two, /<clipPath /g), 0);
   // vehicles are scaled down and oncoming lanes are far enough apart
   assert.match(seven, /transform="scale\(0\.68\)"/);
+});
+
+test('traffic plan leaves a positive safety margin at every intersection (no overlaps)', () => {
+  const mk = n => prepareLanguages(Array.from({ length: n }, (_, i) => ({ name: ['TypeScript', 'HTML', 'SCSS', 'Python', 'Go', 'Rust', 'Dart'][i], bytes: 100 - i * 10 })), 7);
+  for (const n of [3, 4, 5, 6, 7]) {
+    for (const theme of ['dark', 'light']) {
+      const svg = citySvg(mk(n), theme);
+      const m = /data-traffic-margin="([^"]+)"/.exec(svg)[1];
+      assert.ok(m === 'n/a' || Number(m) > 0, `n=${n} ${theme} margin=${m}`);
+    }
+  }
+  assert.ok(planTraffic({ uPlus: [0.45, 0.88], cycle: 12, crossTimeHalf: 1.7, streetTimeHalf: 1.9 }).margin > 0);
+});
+
+test('vehicles in one lane share a period, so none can overtake another', () => {
+  const svg = citySvg(prepareLanguages(Array.from({ length: 7 }, (_, i) => ({ name: ['TypeScript', 'HTML', 'SCSS', 'Python', 'Go', 'Rust', 'Dart'][i], bytes: 100 - i * 10 })), 7), 'dark');
+  const motions = [...svg.matchAll(/<animateMotion path="M([\d.\- ]+) L([\d.\- ]+)" dur="(\d+)s" begin="-([\d.]+)s"/g)];
+  assert.ok(motions.length >= 8);
+  const lanes = new Map();
+  for (const [, from, to, dur] of motions) {
+    const key = `${from}|${to}`;
+    lanes.set(key, new Set([...(lanes.get(key) ?? []), dur]));
+  }
+  for (const [lane, durs] of lanes) assert.equal(durs.size, 1, `lane ${lane} has mixed speeds`);
 });

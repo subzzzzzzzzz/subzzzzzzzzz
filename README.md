@@ -71,12 +71,6 @@ I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails
 
 </div>
 
-## 🏆 Highlights
-
-- 🏆 Player of the Series, Q1 2025-26 and Q4 2023-24 (Sacumen)
-- 🏅 Player of the Month, Feb 2024 (Sacumen)
-- ⭐ SpotOn Mastermind (Aug 2022) and A Team (May 2022) (LTIMindtree)
-
 ## 📊 Activity
 
 <div align="center">
@@ -94,9 +88,9 @@ I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/city-dark.svg?v=151bb9c9" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/city-light.svg?v=4f1b176c" />
-  <img alt="Tech city of my languages: TypeScript, HTML, SCSS and more" src="profile/city-dark.svg?v=151bb9c9" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/city-dark.svg?v=6cf236c2" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/city-light.svg?v=6640b67b" />
+  <img alt="Tech city of my languages: TypeScript, HTML, SCSS and more" src="profile/city-dark.svg?v=6cf236c2" />
 </picture>
 
 <a href="https://leetcode.com/u/Subzzzzzzzzz/">
@@ -114,7 +108,7 @@ I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails
 <div align="center">
 
 This <i>README</i> file is generated <b>every day</b>!<br/>
-Last refresh: 17 Dec 2026, 6:29 pm (Asia/Kolkata)
+Last refresh: 17 Dec 2026, 6:31 pm (Asia/Kolkata)
 
 <p>
   <a href="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml"><img src="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml/badge.svg?branch=main" alt="Update README build status" height="20" align="absmiddle" /></a>

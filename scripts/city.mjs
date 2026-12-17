@@ -55,6 +55,47 @@ const mix = (hex, f) => {
 };
 const rng = seed => () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
 
+
+const mod = (a, n) => ((a % n) + n) % n;
+const circDist = (a, b, n) => { const d = mod(a - b, n); return Math.min(d, n - d); };
+
+/**
+ * Timing plan so vehicles never occupy an intersection at the same moment.
+ * Every vehicle loops on a fixed period; all periods divide the signal cycle pattern, so each vehicle reaches a
+ * given intersection at the same phase of the cycle every lap. Street traffic (period `periodX`, two laps per
+ * cycle pair) is placed in the gap between the two cross-street vehicles' passes at each intersection.
+ *
+ * @param {object} p
+ * @param {number[]} p.uPlus   per street: fraction of the cross route (+y vehicle) at which it reaches that street
+ * @param {number}   p.cycle   seconds; cross-street period (and the repeat interval of street windows)
+ * @param {number}   p.crossTimeHalf  seconds a cross vehicle blocks an intersection on either side of its centre
+ * @param {number}   p.streetTimeHalf same for the widest street vehicle
+ * @returns {{carShift:number, streetCross:number[], margin:number}} margin > 0 means conflict-free
+ */
+export function planTraffic({ uPlus, cycle, crossTimeHalf, streetTimeHalf }) {
+  const need = crossTimeHalf + streetTimeHalf;
+  const step = 0.25;
+  let best = { margin: -Infinity };
+  for (let d = 0; d < cycle; d += step) {
+    // bus (+y) has shift 0, car (-y) has shift d: crossing time at street i = u*cycle - shift (mod cycle)
+    const tBus = uPlus.map(u => mod(u * cycle, cycle));
+    const tCar = uPlus.map(u => mod((1 - u) * cycle - d, cycle));
+    const streetCross = [];
+    let worst = Infinity;
+    for (let i = 0; i < uPlus.length; i++) {
+      let bestT = 0, bestClear = -Infinity;
+      for (let t = 0; t < cycle; t += step) {
+        const clear = Math.min(circDist(t, tBus[i], cycle), circDist(t, tCar[i], cycle));
+        if (clear > bestClear) { bestClear = clear; bestT = t; }
+      }
+      streetCross.push(bestT);
+      worst = Math.min(worst, bestClear - need);
+    }
+    if (worst > best.margin) best = { margin: worst, carShift: d, streetCross };
+  }
+  return best;
+}
+
 export function citySvg(langs, theme = 'dark') {
   const dark = theme === 'dark';
   const c = THEMES[theme];
@@ -145,14 +186,39 @@ export function citySvg(langs, theme = 'dark') {
     const d = `M${P(...from).map(n => n.toFixed(1)).join(' ')} L${P(...to).map(n => n.toFixed(1)).join(' ')}`;
     return `<g>${vehicle(v)}<animateMotion path="${d}" dur="${dur}s" begin="-${offset}s" repeatCount="indefinite"/></g>`;
   };
-  const lane = 0.13; // lane centre offset: oncoming vehicles never overlap
+  const lane = 0.15; // lane centre offset: oncoming vehicles never overlap
+  // ---- timing plan: no two vehicles ever share an intersection --------------------------------------------
+  const CYCLE = 12, PX = 24; // cross vehicles lap every 12 s, street vehicles every 24 s (two per lane, 12 s apart)
+  const lenX = gx1 - g0, lenY = gy1 - g0;
+  const vx = lenX / PX, vy = lenY / CYCLE;
+  const halfLen = { car: 0.23 * VS, bus: 0.45 * VS, truck: 0.39 * VS }; // half vehicle length along its travel
+  const streetsY = [...innerY, frontY];
+  const plan = crossX === null
+    ? { carShift: 0, streetCross: streetsY.map(() => 0), margin: Infinity }
+    : planTraffic({
+      uPlus: streetsY.map(y => (y - g0) / lenY),
+      cycle: CYCLE,
+      crossTimeHalf: (ROAD + halfLen.bus) / vy,
+      streetTimeHalf: (ROAD + halfLen.truck) / vx,
+    });
+  // begin offset so a vehicle reaches route fraction `u` at phase `t` of its period `period`
+  const shiftFor = (u, t, period) => mod(u * period - t, period);
+  // street vehicles: `lap` (0 or 1) puts a second vehicle 12 s behind the first in the same lane
+  const streetCar = (si, dir, kind, color, lap = 0) => {
+    const y = streetsY[si] + dir * -lane; // +x lane sits at +lane, -x lane at -lane
+    const u0 = crossX === null ? 0 : dir > 0 ? (crossX - g0) / lenX : (gx1 - crossX) / lenX;
+    const off = shiftFor(u0, plan.streetCross[si] + lap * CYCLE, PX);
+    return dir > 0
+      ? drive({ axis: 'x', sign: 1, kind, color }, [g0, y], [gx1, y], PX, off)
+      : drive({ axis: 'x', sign: -1, kind, color }, [gx1, y], [g0, y], PX, off);
+  };
   const innerCars = i => [
-    drive({ axis: 'x', sign: 1, kind: 'car', color: '#fbbf24' }, [g0, innerY[i] + lane], [gx1, innerY[i] + lane], 11, 2 + i),
-    drive({ axis: 'x', sign: -1, kind: 'car', color: '#f87171' }, [gx1, innerY[i] - lane], [g0, innerY[i] - lane], 14, 7),
+    streetCar(i, 1, 'car', '#fbbf24'), streetCar(i, -1, 'car', '#f87171'),
+    streetCar(i, 1, 'car', '#38bdf8', 1),
   ].join('');
   const crossCars = () => crossX === null ? '' : [
-    drive({ axis: 'y', sign: 1, kind: 'bus', color: '#34d399' }, [crossX + lane, g0], [crossX + lane, gy1], 15, 4),
-    drive({ axis: 'y', sign: -1, kind: 'car', color: '#a78bfa' }, [crossX - lane, gy1], [crossX - lane, g0], 12, 9),
+    drive({ axis: 'y', sign: 1, kind: 'bus', color: '#34d399' }, [crossX + lane, g0], [crossX + lane, gy1], CYCLE, 0),
+    drive({ axis: 'y', sign: -1, kind: 'car', color: '#a78bfa' }, [crossX - lane, gy1], [crossX - lane, g0], CYCLE, plan.carShift),
   ].join('');
   // The cross street runs front-to-back through every building row, so it is painted in slices: slice r is
   // clipped to row r's band and drawn after that row's left-hand buildings but before the right-hand column,
@@ -165,10 +231,10 @@ export function citySvg(langs, theme = 'dark') {
     clipDefs.push(`<clipPath id="${id}"><polygon points="${pts([P(crossX - 1, lo), P(crossX + 1, lo), P(crossX + 1, hi), P(crossX - 1, hi)])}"/></clipPath>`);
     return `<g clip-path="url(#${id})">${crossCars()}</g>`;
   };
+  const fi = streetsY.length - 1;
   const frontCars = [
-    drive({ axis: 'x', sign: 1, kind: 'truck', color: '#38bdf8' }, [g0, frontY + lane], [gx1, frontY + lane], 16, 3),
-    drive({ axis: 'x', sign: -1, kind: 'car', color: '#fb923c' }, [gx1, frontY - lane], [g0, frontY - lane], 12, 5),
-    drive({ axis: 'x', sign: 1, kind: 'car', color: '#e879f9' }, [g0, frontY + lane], [gx1, frontY + lane], 13, 11),
+    streetCar(fi, 1, 'truck', '#38bdf8'), streetCar(fi, -1, 'car', '#fb923c'),
+    streetCar(fi, 1, 'car', '#e879f9', 1), streetCar(fi, -1, 'car', '#facc15', 1),
   ].join('');
 
   /* ------------------------------------------------------------ buildings */
@@ -255,7 +321,7 @@ export function citySvg(langs, theme = 'dark') {
   }).join('');
 
   const names = langs.slice(0, 3).map(l => l.name).join(', ');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" ${FONT} role="img" aria-label="Tech city: each building is a programming language and its height shows the share of my code. Top languages: ${esc(names)}.">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" data-traffic-margin="${Number.isFinite(plan.margin) ? plan.margin.toFixed(2) : 'n/a'}" ${FONT} role="img" aria-label="Tech city: each building is a programming language and its height shows the share of my code. Top languages: ${esc(names)}.">
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="10" fill="${c.bg}" stroke="${c.border}"/>
   <text x="24" y="30" font-size="15" font-weight="700" fill="${c.title}">Tech city</text>
   <text x="24" y="46" font-size="11" fill="${c.text}">Each building is a language · height = share of my code</text>
