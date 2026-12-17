@@ -4,11 +4,16 @@ import { THEMES, esc } from './svg.mjs';
 
 export const CARD_WIDTH = 900;
 
-/** GitHub light contribution palette -> GitHub dark palette (the calendar generator ignores its theme option). */
-const DARK_TILES = {
-  '#ebedf0': '#161b22', '#9be9a8': '#0e4429', '#40c463': '#006d32', '#30a14e': '#26a641', '#216e39': '#39d353',
-};
-export const recolorForDark = svg => svg.replace(/#(?:ebedf0|9be9a8|40c463|30a14e|216e39)\b/gi, m => DARK_TILES[m.toLowerCase()]);
+/**
+ * The calendar generator ignores its theme option and always emits GitHub's light palette. For dark mode, empty days
+ * become visible slate tiles with a thin outline (so the "grid of boxes" reads clearly) and activity levels use a
+ * brighter green ramp than GitHub's own, so low-activity buildings stay visible against the dark card.
+ */
+const DARK_LEVELS = { '#9be9a8': '#196c2e', '#40c463': '#2ea043', '#30a14e': '#3fb950', '#216e39': '#56d364' };
+export const DARK_EMPTY = '#2d333b';
+export const recolorForDark = svg => svg
+  .replace(/fill="#ebedf0"/gi, `fill="${DARK_EMPTY}" stroke="#0d1117" stroke-width="0.12"`)
+  .replace(/#(?:ebedf0|9be9a8|40c463|30a14e|216e39)\b/gi, m => DARK_LEVELS[m.toLowerCase()] ?? DARK_EMPTY);
 
 /** Splits an <svg> document into its root attributes and inner markup. */
 export function parseSvg(source) {
@@ -25,12 +30,14 @@ export function parseSvg(source) {
   return { width, height, viewBox: vb ?? [0, 0, width, height], inner: source.slice(m.index + m[0].length, end) };
 }
 
-export function frameSvg(source, { title, subtitle, theme = 'dark', recolor = false }) {
+export const outlineEmptyForLight = svg => svg.replace(/fill="#ebedf0"/gi, 'fill="#ebedf0" stroke="#d0d7de" stroke-width="0.12"');
+
+export function frameSvg(source, { title, subtitle, theme = 'dark', recolor = false, maxScale = 1 }) {
   const c = THEMES[theme];
-  const raw = theme === 'dark' && recolor ? recolorForDark(source) : source;
+  const raw = !recolor ? source : theme === 'dark' ? recolorForDark(source) : outlineEmptyForLight(source);
   const { width, height, viewBox, inner } = parseSvg(raw);
   const pad = 24;
-  const scale = Math.min(1, (CARD_WIDTH - pad * 2) / width);
+  const scale = Math.min(maxScale, (CARD_WIDTH - pad * 2) / width);
   const w = width * scale, h = height * scale;
   const top = 56;
   const H = Math.round(top + h + 22);

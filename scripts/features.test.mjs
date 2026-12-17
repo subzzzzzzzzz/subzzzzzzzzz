@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { parseYm, fmtYm, timelineSvg } from './timeline.mjs';
 import { prepareLanguages, formatPct, citySvg, planTraffic } from './city.mjs';
 import { fetchLanguages } from './render.mjs';
-import { frameSvg, parseSvg, recolorForDark, CARD_WIDTH } from './frame.mjs';
+import { frameSvg, parseSvg, recolorForDark, outlineEmptyForLight, CARD_WIDTH } from './frame.mjs';
 
 const career = {
   roles: [
@@ -151,7 +151,24 @@ test('frameSvg nests the source, keeps its viewBox, scales oversize content down
   assert.throws(() => parseSvg('<div/>'), /not an SVG/);
 });
 
-test('dark recolor maps the light contribution palette to the dark one', () => {
-  const out = recolorForDark('<rect fill="#ebedf0"/><rect fill="#216e39"/><rect fill="#123456"/>');
-  assert.equal(out, '<rect fill="#161b22"/><rect fill="#39d353"/><rect fill="#123456"/>');
+test('dark recolor keeps empty days visible (slate tile + outline) and brightens activity levels', () => {
+  const out = recolorForDark('<path fill="#ebedf0" d="M0"/><rect fill="#216e39"/><rect fill="#9be9a8"/><rect fill="#123456"/>');
+  assert.match(out, /fill="#2d333b" stroke="#0d1117"/);
+  assert.match(out, /fill="#56d364"/);
+  assert.match(out, /fill="#196c2e"/);
+  assert.match(out, /fill="#123456"/);
+  assert.ok(!/#ebedf0/i.test(out));
+});
+
+test('frameSvg can scale small images up (maxScale) but never past the card width', () => {
+  const src = '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="330"><g></g></svg>';
+  assert.match(frameSvg(src, { title: 'T', theme: 'dark', maxScale: 1.75 }), /<svg x="30\.0" y="56" width="840\.0" height="577\.5"/);
+  assert.match(frameSvg(src, { title: 'T', theme: 'dark', maxScale: 10 }), /width="852\.0"/);
+  assert.match(frameSvg(src, { title: 'T', theme: 'dark' }), /width="480\.0"/);
+});
+
+test('light theme outlines empty days without recoloring them', () => {
+  const out = outlineEmptyForLight('<path fill="#ebedf0"/><path fill="#216e39"/>');
+  assert.match(out, /fill="#ebedf0" stroke="#d0d7de"/);
+  assert.match(out, /fill="#216e39"\/>/);
 });
