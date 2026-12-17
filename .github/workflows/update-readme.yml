@@ -35,7 +35,7 @@ jobs:
       # Fresh contribution data. Skipped on push-triggered runs (template/script changes) to keep those fast.
       - name: Contribution data (3D calendar generator; its image is the data source for our own drawing)
         if: github.event_name != 'push'
-        uses: lowlighter/metrics@v3.34
+        uses: lowlighter/metrics@v4
         continue-on-error: true
         with:
           token: ${{ secrets.METRICS_TOKEN }}
