@@ -73,3 +73,22 @@ highlights:
 
 # Your public GitHub repos to feature (fetched live for stars/language). Leave empty to hide.
 featured_repos: []
+
+# Career timeline (YYYY-MM). Leave `to` out for your current role.
+# Award labels: anchor = start | end (which side of the star), row = 0 | 1 (stagger when close together).
+career:
+  roles:
+    - { title: Developer, org: EIM Solutions, from: 2018-03, to: 2020-10, color: "#a78bfa" }
+    - { title: Development Manager, org: EIM Solutions, from: 2020-11, to: 2021-03, color: "#c4b5fd" }
+    - { title: Module Lead, org: LTIMindtree, from: 2021-03, to: 2022-12, color: "#2dd4bf" }
+    - { title: "Sr. Developer, UI Lead", org: Sacumen, from: 2023-01, color: "#38bdf8" }
+  awards:
+    - { label: A Team, org: SpotOn, date: 2022-05, anchor: end, row: 0 }
+    - { label: Mastermind, org: SpotOn, date: 2022-08, anchor: start, row: 0 }
+    - { label: Player of the Month, org: Sacumen, date: 2024-02, anchor: end, row: 1 }
+    - { label: Player of the Series, org: Sacumen, date: 2024-04, anchor: start, row: 0 }
+    - { label: Player of the Series, org: Sacumen, date: 2025-07, anchor: start, row: 1 }
+
+# Tech city: languages come from your public, non-fork GitHub repos (bytes of code).
+city:
+  max_languages: 7

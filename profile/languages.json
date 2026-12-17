@@ -1,0 +1,30 @@
+[
+  {
+    "name": "TypeScript",
+    "bytes": 1258811
+  },
+  {
+    "name": "HTML",
+    "bytes": 141326
+  },
+  {
+    "name": "SCSS",
+    "bytes": 96702
+  },
+  {
+    "name": "JavaScript",
+    "bytes": 79198
+  },
+  {
+    "name": "CSS",
+    "bytes": 6345
+  },
+  {
+    "name": "Python",
+    "bytes": 27686
+  },
+  {
+    "name": "Dockerfile",
+    "bytes": 347
+  }
+]

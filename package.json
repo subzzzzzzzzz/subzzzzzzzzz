@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "render": "node scripts/render.mjs",
-    "test": "node --test scripts/render.test.mjs scripts/mascot.test.mjs"
+    "test": "node --test \"scripts/*.test.mjs\""
   },
   "engines": {
     "node": ">=20"

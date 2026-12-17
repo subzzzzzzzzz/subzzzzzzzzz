@@ -58,6 +58,18 @@
 {{/featuredRepos}}
 
 {{/hasFeaturedRepos}}
+## 🧭 Career
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/timeline-dark.svg?v={{ver.timeline-dark}}" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/timeline-light.svg?v={{ver.timeline-light}}" />
+  <img alt="Career timeline from March 2018 to today with role changes and awards" src="profile/timeline-dark.svg?v={{ver.timeline-dark}}" />
+</picture>
+
+</div>
+
 ## 🏆 Highlights
 
 {{#highlights}}
@@ -81,9 +93,9 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/languages-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/languages-light.svg" />
-  <img alt="Top languages" src="profile/languages-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/city-dark.svg?v={{ver.city-dark}}" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/city-light.svg?v={{ver.city-light}}" />
+  <img alt="{{cityAlt}}" src="profile/city-dark.svg?v={{ver.city-dark}}" />
 </picture>
 
 <a href="{{links.leetcode}}">

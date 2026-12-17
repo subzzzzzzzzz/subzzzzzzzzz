@@ -59,6 +59,18 @@ I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails
 | **EPOS Connect & Webtool** | Cross-platform desktop and web suite for device management, firmware updates and live telemetry for enterprise headsets. | `Angular` `Electron` `WebSockets` `Node.js` |
 | **Supply Chain Hub** | Offline-capable multi-tenant B2B PWA integrated with SAP ERP, used by global manufacturers. | `Angular` `PWA` `Service Workers` `Angular Material` |
 
+## 🧭 Career
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/timeline-dark.svg?v=e9a0f846" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/timeline-light.svg?v=c58f09ce" />
+  <img alt="Career timeline from March 2018 to today with role changes and awards" src="profile/timeline-dark.svg?v=e9a0f846" />
+</picture>
+
+</div>
+
 ## 🏆 Highlights
 
 - 🏆 Player of the Series, Q1 2025-26 and Q4 2023-24 (Sacumen)
@@ -82,9 +94,9 @@ I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/languages-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/languages-light.svg" />
-  <img alt="Top languages" src="profile/languages-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/city-dark.svg?v=c78ff667" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/city-light.svg?v=88f20c77" />
+  <img alt="Tech city of my languages: TypeScript, HTML, SCSS and more" src="profile/city-dark.svg?v=c78ff667" />
 </picture>
 
 <a href="https://leetcode.com/u/Subzzzzzzzzz/">
@@ -102,7 +114,7 @@ I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails
 <div align="center">
 
 This <i>README</i> file is generated <b>every day</b>!<br/>
-Last refresh: 17 Dec 2026, 6:11 pm (Asia/Kolkata)
+Last refresh: 17 Dec 2026, 6:24 pm (Asia/Kolkata)
 
 <p>
   <a href="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml"><img src="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml/badge.svg?branch=main" alt="Update README build status" height="20" align="absmiddle" /></a>

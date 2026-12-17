@@ -1,0 +1,256 @@
+// Isometric "tech city": every language is a building, height = share of code.
+// Pure functions (data prep + SVG string). Animated with SMIL so it plays inside a GitHub <img>.
+import { THEMES, esc } from './svg.mjs';
+
+const FONT = `font-family="'Segoe UI',Roboto,Arial,sans-serif"`;
+
+const KNOWN = {
+  TypeScript: ['TS', '#3178c6'], JavaScript: ['JS', '#f1e05a'], HTML: ['HTML', '#e34c26'], CSS: ['CSS', '#7c3aed'],
+  SCSS: ['SCSS', '#c6538c'], Python: ['PY', '#3572a5'], Dockerfile: ['DOCKER', '#2496ed'], Shell: ['SH', '#89e051'],
+  Java: ['JAVA', '#b07219'], Go: ['GO', '#00add8'], Rust: ['RUST', '#dea584'], 'C#': ['C#', '#178600'],
+  'C++': ['C++', '#f34b7d'], C: ['C', '#8a8a8a'], Vue: ['VUE', '#41b883'], PHP: ['PHP', '#4f5d95'],
+  Ruby: ['RB', '#cc342d'], Kotlin: ['KT', '#a97bff'], Swift: ['SWIFT', '#f05138'], Dart: ['DART', '#00b4ab'],
+  Makefile: ['MAKE', '#427819'], PowerShell: ['PS', '#5391fe'], Less: ['LESS', '#1d365d'], EJS: ['EJS', '#a91e50'],
+};
+
+const hashColor = name => {
+  let h = 0;
+  for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) % 360;
+  return hslToHex(h, 0.6, 0.55);
+};
+function hslToHex(h, s, l) {
+  const a = s * Math.min(l, 1 - l);
+  const f = n => {
+    const k = (n + h / 30) % 12;
+    return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0');
+  };
+  return `#${f(0)}${f(8)}${f(4)}`;
+}
+
+export const formatPct = pct => (pct >= 10 ? String(Math.round(pct)) : pct >= 0.1 ? pct.toFixed(1).replace(/\.0$/, '') : '<0.1');
+
+/** @param {{name:string, bytes:number}[]} raw @returns {{name,short,color,pct,bytes}[]} top `max` by bytes with true share of the total */
+export function prepareLanguages(raw, max = 7) {
+  const total = raw.reduce((n, l) => n + l.bytes, 0);
+  if (total <= 0) return [];
+  return [...raw]
+    .filter(l => l.bytes > 0)
+    .sort((a, b) => b.bytes - a.bytes)
+    .slice(0, max)
+    .map(l => {
+      const [short, color] = KNOWN[l.name] ?? [l.name.slice(0, 6).toUpperCase(), hashColor(l.name)];
+      return { name: l.name, short, color, bytes: l.bytes, pct: (l.bytes / total) * 100 };
+    });
+}
+
+const shade = (hex, f) => {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = s => Math.max(0, Math.min(255, Math.round(((n >> s) & 255) * f)));
+  return `rgb(${ch(16)},${ch(8)},${ch(0)})`;
+};
+const mix = (hex, f) => {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = s => Math.round(((n >> s) & 255) + (255 - ((n >> s) & 255)) * f);
+  return `rgb(${ch(16)},${ch(8)},${ch(0)})`;
+};
+const rng = seed => () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
+
+export function citySvg(langs, theme = 'dark') {
+  const dark = theme === 'dark';
+  const c = THEMES[theme];
+  const T = 150;
+  const ux = T / 2, uy = T / 4;
+  const P = (gx, gy) => [(gx - gy) * ux, (gx + gy) * uy];
+  const pts = a => a.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ');
+  const maxPct = Math.max(...langs.map(l => l.pct), 1);
+
+  const cols = Math.min(4, langs.length) || 1;
+  const rows = Math.ceil(langs.length / cols) || 1;
+  const K = 1.5, s = 0.62, pad = 0.2;
+  const cells = langs.map((l, i) => ({ ...l, gx: i % cols, gy: Math.floor(i / cols) }));
+
+  const maxH = 190;
+  const heightOf = pct => 34 + (maxH - 34) * Math.sqrt(pct / maxPct);
+
+  // ground + streets
+  const g0 = -0.6;
+  const gx1 = (cols - 1) * K + pad + s + 0.6;
+  const frontY = (rows - 1) * K + pad + s + 0.5; // front street centre
+  const gy1 = frontY + 0.5;
+  const ground = [P(g0, g0), P(gx1, g0), P(gx1, gy1), P(g0, gy1)];
+  const innerY = Array.from({ length: rows - 1 }, (_, i) => (i * K + pad + s + (i + 1) * K + pad) / 2);
+  const crossX = cols >= 3 ? ((cols - 2) * K + pad + s + (cols - 1) * K + pad) / 2 : null;
+  const roadCol = dark ? '#1b2540' : '#cbd5e1';
+  const dashCol = dark ? '#3b4a6b' : '#94a3b8';
+  const band = (x0, y0, x1, y1) => `<polygon points="${pts([P(x0, y0), P(x1, y0), P(x1, y1), P(x0, y1)])}" fill="${roadCol}"/>`;
+  const dash = (x0, y0, x1, y1) => `<line x1="${P(x0, y0)[0]}" y1="${P(x0, y0)[1]}" x2="${P(x1, y1)[0]}" y2="${P(x1, y1)[1]}" stroke="${dashCol}" stroke-dasharray="6 6"/>`;
+  const road = [
+    ...innerY.flatMap(y => [band(g0, y - 0.2, gx1, y + 0.2), dash(g0, y, gx1, y)]),
+    band(g0, frontY - 0.2, gx1, frontY + 0.2), dash(g0, frontY, gx1, frontY),
+    ...(crossX === null ? [] : [band(crossX - 0.2, g0, crossX + 0.2, gy1), dash(crossX, g0, crossX, gy1)]),
+  ].join('');
+
+  /* ------------------------------------------------------------ vehicles */
+  // Tiny isometric boxes in grid units; origin = ground centre of the vehicle (what animateMotion moves).
+  const PV = ([x, y], z = 0) => { const [px, py] = P(x, y); return [px, py - z]; };
+  const box = (x0, y0, x1, y1, z0, z1, top, left, right) => {
+    const f = (x, y, z) => PV([x, y], z);
+    return `<polygon points="${pts([f(x0, y1, z0), f(x1, y1, z0), f(x1, y1, z1), f(x0, y1, z1)])}" fill="${left}"/>
+      <polygon points="${pts([f(x1, y1, z0), f(x1, y0, z0), f(x1, y0, z1), f(x1, y1, z1)])}" fill="${right}"/>
+      <polygon points="${pts([f(x0, y0, z1), f(x1, y0, z1), f(x1, y1, z1), f(x0, y1, z1)])}" fill="${top}"/>`;
+  };
+  // part along the travel axis: lo..hi (length), width w; maps to x/y depending on axis
+  const along = (axis, lo, hi, w) => (axis === 'x' ? [lo, -w / 2, hi, w / 2] : [-w / 2, lo, w / 2, hi]);
+  const vehicle = ({ axis, sign, kind, color }) => {
+    const glass = dark ? ['#1e3a5f', '#16304f'] : ['#93c5fd', '#60a5fa'];
+    const body = [mix(color, 0.25), shade(color, 0.85), shade(color, 0.6)];
+    const parts = [];
+    const add = (lo, hi, w, z0, z1, [t, l, r]) => parts.push(box(...along(axis, lo, hi, w), z0, z1, t, l, r));
+    const L = { car: 0.46, bus: 0.9, truck: 0.78 }[kind];
+    const W = { car: 0.22, bus: 0.27, truck: 0.25 }[kind];
+    const half = L / 2;
+    parts.push(`<polygon points="${pts([PV([-half - 0.03, -W / 2 - 0.03]), PV([half + 0.03, -W / 2 - 0.03]), PV([half + 0.03, W / 2 + 0.03]), PV([-half - 0.03, W / 2 + 0.03])].map(([a, b]) => [a + 5, b + 2]))}" fill="#000" opacity="${dark ? 0.35 : 0.15}"/>`);
+    add(-half + 0.03, half - 0.03, W - 0.03, 0, 3, ['#111827', '#0b1220', '#030712']); // wheels / chassis
+    const f = sign; // front is +axis when sign > 0
+    if (kind === 'car') {
+      add(-half, half, W, 3, 9, body);
+      add(-0.13 * f - 0.09, -0.13 * f + 0.09, W - 0.04, 9, 14, [body[0], glass[0], glass[1]]);
+    } else if (kind === 'bus') {
+      add(-half, half, W, 3, 16, body);
+      add(-half + 0.04, half - 0.04, W + 0.006, 8, 13, [body[0], glass[0], glass[1]]);
+    } else { // truck: cab at the front, cargo box behind
+      const cabLo = f > 0 ? half - 0.24 : -half;
+      const cabHi = f > 0 ? half : -half + 0.24;
+      const cargoLo = f > 0 ? -half : -half + 0.26;
+      const cargoHi = f > 0 ? half - 0.26 : half;
+      add(cargoLo, cargoHi, W, 3, 17, [dark ? '#cbd5e1' : '#f1f5f9', dark ? '#94a3b8' : '#cbd5e1', dark ? '#64748b' : '#94a3b8']);
+      add(cabLo, cabHi, W, 3, 12, body);
+      add(f > 0 ? half - 0.1 : -half + 0.04, f > 0 ? half - 0.04 : -half + 0.1, W + 0.006, 8, 11, [body[0], glass[0], glass[1]]);
+    }
+    // lights on the visible end face (x1 face for axis x, y1 face for axis y)
+    const visibleIsFront = sign > 0;
+    const lc = visibleIsFront ? (dark ? '#fde047' : '#facc15') : '#ef4444';
+    const endLo = half - 0.0, w2 = W / 2 - 0.05;
+    const lamp = off => {
+      const [a, b] = axis === 'x' ? [endLo, off] : [off, endLo];
+      const [px, py] = PV([a, b], 6);
+      return `<rect x="${(px - 1.3).toFixed(1)}" y="${(py - 1.3).toFixed(1)}" width="2.6" height="2.6" fill="${lc}"/>`;
+    };
+    parts.push(lamp(-w2), lamp(w2));
+    return `<g>${parts.join('')}</g>`;
+  };
+  const drive = (v, from, to, dur, offset) => {
+    const d = `M${P(...from).map(n => n.toFixed(1)).join(' ')} L${P(...to).map(n => n.toFixed(1)).join(' ')}`;
+    return `<g>${vehicle(v)}<animateMotion path="${d}" dur="${dur}s" begin="-${offset}s" repeatCount="indefinite"/></g>`;
+  };
+  const lane = 0.085;
+  const backCars = [
+    ...innerY.flatMap((y, i) => [
+      drive({ axis: 'x', sign: 1, kind: 'car', color: '#fbbf24' }, [g0, y + lane], [gx1, y + lane], 11, 2 + i),
+      drive({ axis: 'x', sign: -1, kind: 'car', color: '#f87171' }, [gx1, y - lane], [g0, y - lane], 14, 7),
+    ]),
+    ...(crossX === null ? [] : [
+      drive({ axis: 'y', sign: 1, kind: 'bus', color: '#34d399' }, [crossX + lane, g0], [crossX + lane, gy1], 15, 4),
+      drive({ axis: 'y', sign: -1, kind: 'car', color: '#a78bfa' }, [crossX - lane, gy1], [crossX - lane, g0], 12, 9),
+    ]),
+  ].join('');
+  const frontCars = [
+    drive({ axis: 'x', sign: 1, kind: 'truck', color: '#38bdf8' }, [g0, frontY + lane], [gx1, frontY + lane], 16, 3),
+    drive({ axis: 'x', sign: -1, kind: 'car', color: '#fb923c' }, [gx1, frontY - lane], [g0, frontY - lane], 12, 5),
+    drive({ axis: 'x', sign: 1, kind: 'car', color: '#e879f9' }, [g0, frontY + lane], [gx1, frontY + lane], 13, 11),
+  ].join('');
+
+  /* ------------------------------------------------------------ buildings */
+  const rand = rng(7);
+  const makeBuilding = (l, bi) => {
+    const x0 = l.gx * K + pad, y0 = l.gy * K + pad, x1 = x0 + s, y1 = y0 + s;
+    const h = heightOf(l.pct);
+    const base = l.color;
+    const topC = dark ? mix(base, 0.25) : mix(base, 0.35);
+    const leftC = dark ? shade(base, 0.72) : shade(base, 0.9);
+    const rightC = dark ? shade(base, 0.5) : shade(base, 0.72);
+    const up = ([px, py]) => [px, py - h];
+    const A = P(x0, y0), B = P(x1, y0), C = P(x1, y1), D = P(x0, y1);
+    const ox = C[0], oy = C[1];
+    const rel = p => [p[0] - ox, p[1] - oy];
+    const [A2, B2, C2, D2] = [A, B, C, D].map(rel);
+    const top = [A2, B2, C2, D2].map(up);
+    const wins = [];
+    const wrows = Math.max(1, Math.floor(h / 22));
+    const lit = dark ? '#fde68a' : '#ffffff';
+    const faceWindows = (p0, p1, tint) => {
+      for (let r = 0; r < wrows; r++) for (let k = 0; k < 3; k++) {
+        const fa = 0.14 + k * 0.28, fb = fa + 0.16;
+        const fy0 = (r + 0.25) / wrows, fy1 = fy0 + 0.5 / wrows;
+        const q = (f, fy) => [p0[0] + (p1[0] - p0[0]) * f, p0[1] + (p1[1] - p0[1]) * f - h * fy];
+        const on = rand() > 0.35;
+        const blink = on && rand() > 0.8 ? `<animate attributeName="opacity" values="1;0.15;1" dur="${(2 + rand() * 4).toFixed(1)}s" begin="${(rand() * 3).toFixed(1)}s" repeatCount="indefinite"/>` : '';
+        wins.push(`<polygon points="${pts([q(fa, fy0), q(fb, fy0), q(fb, fy1), q(fa, fy1)])}" fill="${on ? lit : tint}"${on ? '' : ' opacity="0.55"'}>${blink}</polygon>`);
+      }
+    };
+    faceWindows(D2, C2, dark ? shade(base, 0.5) : shade(base, 0.75));
+    faceWindows(C2, B2, dark ? shade(base, 0.35) : shade(base, 0.6));
+    const mid = [(top[0][0] + top[2][0]) / 2, (top[0][1] + top[2][1]) / 2];
+    const beacon = bi === 0
+      ? `<line x1="${mid[0]}" y1="${mid[1]}" x2="${mid[0]}" y2="${mid[1] - 22}" stroke="${leftC}" stroke-width="2"/>
+         <circle cx="${mid[0]}" cy="${mid[1] - 24}" r="3" fill="#ef4444"><animate attributeName="opacity" values="1;0.2;1" dur="1.4s" repeatCount="indefinite"/></circle>` : '';
+    const labelY = top[0][1] - 12;
+    const label = `<text x="${mid[0]}" y="${labelY - 14}" text-anchor="middle" font-size="11" font-weight="700" fill="${c.title}">${esc(l.short)}</text>
+      <text x="${mid[0]}" y="${labelY - 2}" text-anchor="middle" font-size="9.5" fill="${base}" font-weight="600">${esc(formatPct(l.pct))}%</text>`;
+    const begin = (bi * 0.18).toFixed(2);
+    return `<g transform="translate(${ox.toFixed(1)} ${oy.toFixed(1)})">
+      <polygon points="${pts([A2, B2, C2, D2].map(([px, py]) => [px + 10, py + 5]))}" fill="#000" opacity="${dark ? 0.35 : 0.12}"/>
+      <g>
+        <animateTransform attributeName="transform" type="scale" from="1 0.001" to="1 1" dur="0.7s" begin="${begin}s" fill="freeze" calcMode="spline" keySplines="0.2 0.8 0.2 1" keyTimes="0;1"/>
+        <polygon points="${pts([D2, C2, up(C2), up(D2)])}" fill="${leftC}"/>
+        <polygon points="${pts([C2, B2, up(B2), up(C2)])}" fill="${rightC}"/>
+        <polygon points="${pts(top)}" fill="${topC}"/>
+        ${wins.join('')}
+        ${beacon}
+      </g>
+      <g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="${(bi * 0.18 + 0.7).toFixed(2)}s" fill="freeze"/>${label}</g>
+    </g>`;
+  };
+  // row-major painter order (back row first); back-street traffic after row 0, front-street traffic last
+  const built = cells.map((l, i) => ({ gy: l.gy, svg: makeBuilding(l, i) }));
+  const layers = [];
+  for (let r = 0; r < rows; r++) {
+    layers.push(...built.filter(b => b.gy === r).map(b => b.svg));
+    if (r === 0) layers.push(backCars);
+  }
+  layers.push(frontCars);
+
+  const allX = ground.map(p => p[0]), allY = ground.map(p => p[1]);
+  const minX = Math.min(...allX), maxX = Math.max(...allX);
+  const minY = Math.min(...allY) - maxH - 62, maxY = Math.max(...allY) + 10;
+  const legendW = 220;
+  const W = Math.round(maxX - minX + legendW + 60), H = Math.round(maxY - minY + 40);
+
+  const legend = langs.map((l, i) => {
+    const y = 52 + i * 34;
+    return `<g transform="translate(0 ${y})">
+      <circle cx="6" cy="-4" r="5" fill="${l.color}"/>
+      <text x="20" y="0" font-size="12" font-weight="600" fill="${c.title}">${esc(l.name)}</text>
+      <text x="${legendW - 20}" y="0" text-anchor="end" font-size="12" fill="${c.text}">${esc(formatPct(l.pct))}%</text>
+      <rect x="20" y="7" width="${legendW - 20}" height="4" rx="2" fill="${c.border}"/>
+      <rect x="20" y="7" width="${Math.max(3, ((legendW - 20) * l.pct) / maxPct).toFixed(1)}" height="4" rx="2" fill="${l.color}"/>
+    </g>`;
+  }).join('');
+
+  const names = langs.slice(0, 3).map(l => l.name).join(', ');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" ${FONT} role="img" aria-label="Tech city: each building is a programming language and its height shows the share of my code. Top languages: ${esc(names)}.">
+  <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="10" fill="${c.bg}" stroke="${c.border}"/>
+  <text x="24" y="30" font-size="15" font-weight="700" fill="${c.title}">Tech city</text>
+  <text x="24" y="46" font-size="11" fill="${c.text}">Each building is a language · height = share of my code</text>
+  <g transform="translate(${(20 - minX).toFixed(1)} ${(8 - minY).toFixed(1)})">
+    <polygon points="${pts(ground)}" fill="${dark ? '#111a2e' : '#e2e8f0'}" stroke="${c.border}"/>
+    ${road}
+    ${layers.join('\n')}
+  </g>
+  <g transform="translate(${W - legendW - 20} 56)">
+    <text x="0" y="0" font-size="11" font-weight="700" fill="${c.text}" letter-spacing="1">DISTRICTS</text>
+    ${legend}
+  </g>
+</svg>
+`;
+}

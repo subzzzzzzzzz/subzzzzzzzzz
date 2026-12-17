@@ -57,39 +57,10 @@ jobs:
           output_action: none
           committer_token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Top languages (dark)
-        uses: lowlighter/metrics@v3.34
-        continue-on-error: true
-        with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          user: ${{ github.repository_owner }}
-          template: classic
-          base: ''
-          plugin_languages: yes
-          plugin_languages_sections: most-used
-          config_theme: dark
-          filename: languages-dark.svg
-          output_action: none
-          committer_token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Top languages (light)
-        uses: lowlighter/metrics@v3.34
-        continue-on-error: true
-        with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          user: ${{ github.repository_owner }}
-          template: classic
-          base: ''
-          plugin_languages: yes
-          plugin_languages_sections: most-used
-          filename: languages-light.svg
-          output_action: none
-          committer_token: ${{ secrets.GITHUB_TOKEN }}
-
       - name: Collect metrics renders
         run: |
           ls -la /metrics_renders || true
-          for f in isocalendar-dark isocalendar-light languages-dark languages-light; do
+          for f in isocalendar-dark isocalendar-light; do
             if [ -f "/metrics_renders/$f.svg" ]; then
               cp "/metrics_renders/$f.svg" "profile/$f.svg"
             else

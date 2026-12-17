@@ -9,12 +9,22 @@ import Mustache from 'mustache';
 import YAML from 'yaml';
 import { bannerSvg, leetcodeSvg } from './svg.mjs';
 import { computeStreaks, mascotPanel, MASCOT_PANEL_WIDTH } from './mascot.mjs';
+import { citySvg, prepareLanguages } from './city.mjs';
+import { timelineSvg } from './timeline.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const p = (...parts) => path.join(root, ...parts);
 
+const hash = svg => createHash('sha1').update(svg).digest('hex').slice(0, 8);
+
 // Markdown-friendly escaping: only protect table pipes (as an entity) and attribute quotes.
 Mustache.escape = s => String(s).replace(/\|/g, '&#124;').replace(/"/g, '&quot;');
+
+// Used only if the GitHub API fails and nothing has been cached yet (rough shares, bytes are relative).
+const FALLBACK_LANGUAGES = [
+  { name: 'TypeScript', bytes: 780 }, { name: 'HTML', bytes: 90 }, { name: 'SCSS', bytes: 60 }, { name: 'JavaScript', bytes: 50 },
+  { name: 'Python', bytes: 15 }, { name: 'CSS', bytes: 3 }, { name: 'Dockerfile', bytes: 2 },
+];
 
 const FALLBACK_LEETCODE = { total: 139, easy: 61, medium: 73, hard: 5, ranking: 1296285, maxStreak: 41, badge: '50 Days Badge 2026' };
 
@@ -54,6 +64,23 @@ export async function fetchLeetCode(username, fetchImpl = fetch) {
     badge: user.badges?.[0]?.displayName ?? null,
     activeDays,
   };
+}
+
+/** Sums language bytes over the owner's public, non-fork repos. Throws on API failure. */
+export async function fetchLanguages(owner, token, fetchImpl = fetch) {
+  const headers = { Accept: 'application/vnd.github+json', ...(token ? { Authorization: `Bearer ${token}` } : {}) };
+  const get = async url => {
+    const res = await fetchImpl(url, { headers });
+    if (!res.ok) throw new Error(`GitHub HTTP ${res.status} for ${url}`);
+    return res.json();
+  };
+  const repos = (await get(`https://api.github.com/users/${owner}/repos?per_page=100&type=owner`)).filter(r => !r.fork);
+  const totals = new Map();
+  for (const r of repos) {
+    const langs = await get(r.languages_url);
+    for (const [name, bytes] of Object.entries(langs)) totals.set(name, (totals.get(name) ?? 0) + bytes);
+  }
+  return [...totals].map(([name, bytes]) => ({ name, bytes }));
 }
 
 async function fetchRepos(owner, names, token) {
@@ -118,9 +145,34 @@ async function main() {
     const svg = leetcodeSvg(leetcode, cfg.leetcode.username, theme, { ...mascot, width: MASCOT_PANEL_WIDTH });
     await writeFile(p('profile', `leetcode-${theme}.svg`), svg);
     // Content hash used as ?v= so GitHub's image proxy refetches the SVG whenever it changes.
-    versions[theme] = createHash('sha1').update(svg).digest('hex').slice(0, 8);
+    versions[theme] = hash(svg);
   }
-  const view = { ...buildView(cfg, leetcode, repos), mascotAlt: mascot.label, lcVersion: versions };
+
+  // Tech city: live language bytes, cached so a failed API call keeps the last good city.
+  const langCache = p('profile', 'languages.json');
+  let rawLangs;
+  try {
+    rawLangs = await fetchLanguages(cfg.handle, process.env.GITHUB_TOKEN);
+    if (rawLangs.length === 0) throw new Error('no language data');
+    await writeFile(langCache, JSON.stringify(rawLangs, null, 2));
+  } catch (e) {
+    console.warn(`Language fetch failed (${e.message}); using cached data`);
+    rawLangs = (await readJsonIfExists(langCache)) ?? FALLBACK_LANGUAGES;
+  }
+  const languages = prepareLanguages(rawLangs, cfg.city?.max_languages ?? 7);
+
+  const now = new Date();
+  for (const theme of ['dark', 'light']) {
+    const city = citySvg(languages, theme);
+    await writeFile(p('profile', `city-${theme}.svg`), city);
+    const timeline = timelineSvg(cfg.career, theme, now);
+    await writeFile(p('profile', `timeline-${theme}.svg`), timeline);
+    versions[`city-${theme}`] = hash(city);
+    versions[`timeline-${theme}`] = hash(timeline);
+  }
+  const cityAlt = `Tech city of my languages: ${languages.slice(0, 3).map(l => l.name).join(', ')} and more`;
+
+  const view = { ...buildView(cfg, leetcode, repos), mascotAlt: mascot.label, lcVersion: versions, ver: versions, cityAlt };
   const readme = Mustache.render(await readFile(p('README.tmpl.md'), 'utf8'), view);
   await writeFile(p('README.md'), readme);
   console.log('README.md rendered');
