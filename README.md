@@ -65,9 +65,9 @@ I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/timeline-dark.svg?v=e9a0f846" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/timeline-light.svg?v=c58f09ce" />
-  <img alt="Career timeline from March 2018 to today with role changes and awards" src="profile/timeline-dark.svg?v=e9a0f846" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/timeline-dark.e9a0f846.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/timeline-light.c58f09ce.svg" />
+  <img alt="Career timeline from March 2018 to today with role changes and awards" src="profile/timeline-dark.e9a0f846.svg" />
 </picture>
 </p>
 
@@ -79,34 +79,34 @@ I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/frame-snake-dark.svg?v=987fdc45" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/frame-snake-light.svg?v=fccf9086" />
-  <img alt="Contribution snake" src="profile/frame-snake-dark.svg?v=987fdc45" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/frame-snake-dark.987fdc45.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/frame-snake-light.fccf9086.svg" />
+  <img alt="Contribution snake" src="profile/frame-snake-dark.987fdc45.svg" />
 </picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/frame-isocalendar-dark.svg?v=d9a065e3" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/frame-isocalendar-light.svg?v=d4512ba2" />
-  <img alt="3D contribution calendar" src="profile/frame-isocalendar-dark.svg?v=d9a065e3" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/frame-isocalendar-dark.e4d1dc6e.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/frame-isocalendar-light.9d08b965.svg" />
+  <img alt="3D contribution calendar" src="profile/frame-isocalendar-dark.e4d1dc6e.svg" />
 </picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/city-dark.svg?v=c7970509" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/city-light.svg?v=6435342e" />
-  <img alt="Tech city of my languages: TypeScript, HTML, SCSS and more" src="profile/city-dark.svg?v=c7970509" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/city-dark.c7970509.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/city-light.6435342e.svg" />
+  <img alt="Tech city of my languages: TypeScript, HTML, SCSS and more" src="profile/city-dark.c7970509.svg" />
 </picture>
 </p>
 
 <p align="center">
 <a href="https://leetcode.com/u/Subzzzzzzzzz/">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/leetcode-dark.svg?v=e0ec8085" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/leetcode-light.svg?v=42d6cd30" />
-  <img alt="LeetCode stats: 160 solved. Pixel-art mascot (fire): On fire! 51-day LeetCode streak" src="profile/leetcode-dark.svg?v=e0ec8085" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/leetcode-dark.e0ec8085.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/leetcode-light.42d6cd30.svg" />
+  <img alt="LeetCode stats: 160 solved. Pixel-art mascot (fire): On fire! 51-day LeetCode streak" src="profile/leetcode-dark.e0ec8085.svg" />
 </picture>
 </a>
 </p>
@@ -118,7 +118,7 @@ I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails
 <div align="center">
 
 This <i>README</i> file is generated <b>every day</b>!<br/>
-Last refresh: 17 Dec 2026, 6:46 pm (Asia/Kolkata)
+Last refresh: 17 Dec 2026, 6:50 pm (Asia/Kolkata)
 
 <p>
   <a href="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml"><img src="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml/badge.svg?branch=main" alt="Update README build status" height="20" align="absmiddle" /></a>

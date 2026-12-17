@@ -2,7 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseYm, fmtYm, timelineSvg } from './timeline.mjs';
 import { prepareLanguages, formatPct, citySvg, planTraffic } from './city.mjs';
-import { fetchLanguages } from './render.mjs';
+import { fetchLanguages, publishSvg } from './render.mjs';
+import { mkdtemp, writeFile, readdir } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { frameSvg, parseSvg, recolorForDark, outlineEmptyForLight, stripCalendarTitle, CARD_WIDTH } from './frame.mjs';
 
 const career = {
@@ -189,4 +192,19 @@ test('cropBottom shrinks the framed height and the nested viewBox together', () 
   const h = svg => Number(/^<svg[^>]* height="(\d+)"/.exec(svg)[1]);
   assert.equal(h(full) - h(cropped), 50);
   assert.match(cropped, /viewBox="0 0 480 280"/);
+});
+
+test('publishSvg puts the content hash in the filename and removes stale copies', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'pub-'));
+  await writeFile(path.join(dir, 'city-dark.svg'), 'legacy unversioned');
+  await writeFile(path.join(dir, 'city-dark.deadbeef.svg'), 'old');
+  await writeFile(path.join(dir, 'city-light.deadbeef.svg'), 'other theme');
+  await writeFile(path.join(dir, 'snake.svg'), 'raw input, must survive');
+  const h1 = await publishSvg(dir, 'city-dark', '<svg>a</svg>');
+  assert.match(h1, /^[0-9a-f]{8}$/);
+  assert.deepEqual((await readdir(dir)).sort(), [`city-dark.${h1}.svg`, 'city-light.deadbeef.svg', 'snake.svg'].sort());
+  const h2 = await publishSvg(dir, 'city-dark', '<svg>b</svg>');
+  assert.notEqual(h1, h2);
+  assert.deepEqual((await readdir(dir)).filter(f => f.startsWith('city-dark')), [`city-dark.${h2}.svg`]);
+  assert.equal(await publishSvg(dir, 'city-dark', '<svg>b</svg>'), h2); // idempotent
 });

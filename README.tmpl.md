@@ -64,9 +64,9 @@
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/timeline-dark.svg?v={{ver.timeline-dark}}" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/timeline-light.svg?v={{ver.timeline-light}}" />
-  <img alt="Career timeline from March 2018 to today with role changes and awards" src="profile/timeline-dark.svg?v={{ver.timeline-dark}}" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/timeline-dark.{{ver.timeline-dark}}.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/timeline-light.{{ver.timeline-light}}.svg" />
+  <img alt="Career timeline from March 2018 to today with role changes and awards" src="profile/timeline-dark.{{ver.timeline-dark}}.svg" />
 </picture>
 </p>
 
@@ -78,34 +78,34 @@
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/frame-snake-dark.svg?v={{ver.frame-snake-dark}}" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/frame-snake-light.svg?v={{ver.frame-snake-light}}" />
-  <img alt="Contribution snake" src="profile/frame-snake-dark.svg?v={{ver.frame-snake-dark}}" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/frame-snake-dark.{{ver.frame-snake-dark}}.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/frame-snake-light.{{ver.frame-snake-light}}.svg" />
+  <img alt="Contribution snake" src="profile/frame-snake-dark.{{ver.frame-snake-dark}}.svg" />
 </picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/frame-isocalendar-dark.svg?v={{ver.frame-isocalendar-dark}}" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/frame-isocalendar-light.svg?v={{ver.frame-isocalendar-light}}" />
-  <img alt="3D contribution calendar" src="profile/frame-isocalendar-dark.svg?v={{ver.frame-isocalendar-dark}}" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/frame-isocalendar-dark.{{ver.frame-isocalendar-dark}}.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/frame-isocalendar-light.{{ver.frame-isocalendar-light}}.svg" />
+  <img alt="3D contribution calendar" src="profile/frame-isocalendar-dark.{{ver.frame-isocalendar-dark}}.svg" />
 </picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/city-dark.svg?v={{ver.city-dark}}" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/city-light.svg?v={{ver.city-light}}" />
-  <img alt="{{cityAlt}}" src="profile/city-dark.svg?v={{ver.city-dark}}" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/city-dark.{{ver.city-dark}}.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/city-light.{{ver.city-light}}.svg" />
+  <img alt="{{cityAlt}}" src="profile/city-dark.{{ver.city-dark}}.svg" />
 </picture>
 </p>
 
 <p align="center">
 <a href="{{links.leetcode}}">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/leetcode-dark.svg?v={{lcVersion.dark}}" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/leetcode-light.svg?v={{lcVersion.light}}" />
-  <img alt="LeetCode stats: {{leetcode.total}} solved. {{mascotAlt}}" src="profile/leetcode-dark.svg?v={{lcVersion.dark}}" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/leetcode-dark.{{lcVersion.dark}}.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/leetcode-light.{{lcVersion.light}}.svg" />
+  <img alt="LeetCode stats: {{leetcode.total}} solved. {{mascotAlt}}" src="profile/leetcode-dark.{{lcVersion.dark}}.svg" />
 </picture>
 </a>
 </p>
