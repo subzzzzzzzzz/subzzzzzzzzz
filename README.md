@@ -89,9 +89,9 @@ I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails
 
 <a href="https://leetcode.com/u/Subzzzzzzzzz/">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/leetcode-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/leetcode-light.svg" />
-  <img alt="LeetCode stats: 160 solved. Pixel-art mascot (fire): On fire! 51-day LeetCode streak" src="profile/leetcode-dark.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/leetcode-dark.svg?v=834033bf" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/leetcode-light.svg?v=d6ffabfe" />
+  <img alt="LeetCode stats: 160 solved. Pixel-art mascot (fire): On fire! 51-day LeetCode streak" src="profile/leetcode-dark.svg?v=834033bf" />
 </picture>
 </a>
 
@@ -102,7 +102,7 @@ I design AI agent tooling that plugs into real enterprise SDLCs, with guardrails
 <div align="center">
 
 This <i>README</i> file is generated <b>every day</b>!<br/>
-Last refresh: 17 Dec 2026, 6:09 pm (Asia/Kolkata)
+Last refresh: 17 Dec 2026, 6:10 pm (Asia/Kolkata)
 
 <p>
   <a href="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml"><img src="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml/badge.svg?branch=main" alt="Update README build status" height="20" align="absmiddle" /></a>

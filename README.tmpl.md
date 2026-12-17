@@ -88,9 +88,9 @@
 
 <a href="{{links.leetcode}}">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/leetcode-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/leetcode-light.svg" />
-  <img alt="LeetCode stats: {{leetcode.total}} solved. {{mascotAlt}}" src="profile/leetcode-dark.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/leetcode-dark.svg?v={{lcVersion.dark}}" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/leetcode-light.svg?v={{lcVersion.light}}" />
+  <img alt="LeetCode stats: {{leetcode.total}} solved. {{mascotAlt}}" src="profile/leetcode-dark.svg?v={{lcVersion.dark}}" />
 </picture>
 </a>
 

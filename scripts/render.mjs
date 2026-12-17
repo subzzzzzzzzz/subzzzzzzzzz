@@ -3,6 +3,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import Mustache from 'mustache';
 import YAML from 'yaml';
@@ -111,14 +112,15 @@ async function main() {
   // Recomputed from cached activeDays too, so a failed fetch still gets the right mood for today.
   const streaks = computeStreaks(leetcode.activeDays ?? [], Date.now());
   let mascot;
+  const versions = {};
   for (const theme of ['dark', 'light']) {
     mascot = mascotPanel(streaks, leetcode.total, theme);
-    await writeFile(
-      p('profile', `leetcode-${theme}.svg`),
-      leetcodeSvg(leetcode, cfg.leetcode.username, theme, { ...mascot, width: MASCOT_PANEL_WIDTH }),
-    );
+    const svg = leetcodeSvg(leetcode, cfg.leetcode.username, theme, { ...mascot, width: MASCOT_PANEL_WIDTH });
+    await writeFile(p('profile', `leetcode-${theme}.svg`), svg);
+    // Content hash used as ?v= so GitHub's image proxy refetches the SVG whenever it changes.
+    versions[theme] = createHash('sha1').update(svg).digest('hex').slice(0, 8);
   }
-  const view = { ...buildView(cfg, leetcode, repos), mascotAlt: mascot.label };
+  const view = { ...buildView(cfg, leetcode, repos), mascotAlt: mascot.label, lcVersion: versions };
   const readme = Mustache.render(await readFile(p('README.tmpl.md'), 'utf8'), view);
   await writeFile(p('README.md'), readme);
   console.log('README.md rendered');
