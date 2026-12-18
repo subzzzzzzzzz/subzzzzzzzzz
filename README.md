@@ -41,9 +41,9 @@ Senior Full-Stack Engineer with 8+ years of experience building large-scale ente
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/timeline-dark.e9a0f846.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/timeline-light.c58f09ce.svg" />
-  <img alt="Career timeline from March 2018 to today with role changes and awards" src="profile/timeline-dark.e9a0f846.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/timeline-dark.b2459486.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/timeline-light.e3a45fe7.svg" />
+  <img alt="Career timeline from March 2018 to today with role changes and awards" src="profile/timeline-dark.b2459486.svg" />
 </picture>
 </p>
 
@@ -55,26 +55,26 @@ Senior Full-Stack Engineer with 8+ years of experience building large-scale ente
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/calendar-dark.c25005e2.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/calendar-light.e24ef18d.svg" />
-  <img alt="3D contribution calendar: a giant stomping through my daily contributions" src="profile/calendar-dark.c25005e2.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/calendar-dark.ea03d78b.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/calendar-light.bab30918.svg" />
+  <img alt="3D contribution calendar: a giant stomping through my daily contributions" src="profile/calendar-dark.ea03d78b.svg" />
 </picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/city-dark.8ed2c733.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/city-light.dad696f6.svg" />
-  <img alt="Tech city of my languages: TypeScript, HTML, JavaScript and more" src="profile/city-dark.8ed2c733.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/city-dark.ff1184e8.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/city-light.c2feda5b.svg" />
+  <img alt="Tech city of my languages: TypeScript, JavaScript, HTML and more" src="profile/city-dark.ff1184e8.svg" />
 </picture>
 </p>
 
 <p align="center">
 <a href="https://leetcode.com/u/Subzzzzzzzzz/">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/leetcode-dark.e0ec8085.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/leetcode-light.42d6cd30.svg" />
-  <img alt="LeetCode stats: 160 solved. Pixel-art mascot (fire): On fire! 51-day LeetCode streak" src="profile/leetcode-dark.e0ec8085.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/leetcode-dark.2e760a3e.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/leetcode-light.2ca44388.svg" />
+  <img alt="LeetCode stats: 161 solved. Pixel-art mascot (fire): On fire! 52-day LeetCode streak" src="profile/leetcode-dark.2e760a3e.svg" />
 </picture>
 </a>
 </p>
@@ -86,7 +86,7 @@ Senior Full-Stack Engineer with 8+ years of experience building large-scale ente
 <div align="center">
 
 This <i>README</i> file is refreshed <b>twice a day</b>!<br/>
-Last refresh: 17 Dec 2026, 8:23 pm (Asia/Kolkata)
+Last refresh: 18 Dec 2026, 12:11 pm (Asia/Kolkata)
 
 <p>
   <a href="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml"><img src="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml/badge.svg?branch=main" alt="Update README build status" height="20" align="absmiddle" /></a>
