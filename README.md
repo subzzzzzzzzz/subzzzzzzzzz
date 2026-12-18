@@ -72,9 +72,9 @@ Senior Full-Stack Engineer with 8+ years of experience building large-scale ente
 <p align="center">
 <a href="https://leetcode.com/u/Subzzzzzzzzz/">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/leetcode-dark.2e760a3e.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/leetcode-light.2ca44388.svg" />
-  <img alt="LeetCode stats: 161 solved. Pixel-art mascot (fire): On fire! 52-day LeetCode streak" src="profile/leetcode-dark.2e760a3e.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/leetcode-dark.ae0b38ba.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/leetcode-light.98e8e685.svg" />
+  <img alt="LeetCode stats: 161 solved. Pixel-art mascot (fire): On fire! 52-day LeetCode streak" src="profile/leetcode-dark.ae0b38ba.svg" />
 </picture>
 </a>
 </p>
@@ -86,7 +86,7 @@ Senior Full-Stack Engineer with 8+ years of experience building large-scale ente
 <div align="center">
 
 This <i>README</i> file is refreshed <b>twice a day</b>!<br/>
-Last refresh: 18 Dec 2026, 12:11 pm (Asia/Kolkata)
+Last refresh: 18 Dec 2026, 11:40 pm (Asia/Kolkata)
 
 <p>
   <a href="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml"><img src="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml/badge.svg?branch=main" alt="Update README build status" height="20" align="absmiddle" /></a>
