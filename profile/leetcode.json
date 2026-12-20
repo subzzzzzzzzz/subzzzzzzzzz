@@ -4,7 +4,7 @@
   "medium": 85,
   "hard": 6,
   "ranking": 1125730,
-  "maxStreak": 53,
+  "maxStreak": 54,
   "badge": "50 Days Badge 2026",
   "activeDays": [
     20579,
@@ -71,6 +71,7 @@
     20803,
     20804,
     20805,
-    20806
+    20806,
+    20807
   ]
 }
