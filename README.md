@@ -41,9 +41,9 @@ Senior Full-Stack Engineer with 8+ years of experience building large-scale ente
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/timeline-dark.d0f01695.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/timeline-light.fd5b85d5.svg" />
-  <img alt="Career timeline from March 2018 to today with role changes and awards" src="profile/timeline-dark.d0f01695.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/timeline-dark.2c7f5da9.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/timeline-light.7daac8a4.svg" />
+  <img alt="Career timeline from March 2018 to today with role changes and awards" src="profile/timeline-dark.2c7f5da9.svg" />
 </picture>
 </p>
 
@@ -55,9 +55,9 @@ Senior Full-Stack Engineer with 8+ years of experience building large-scale ente
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/calendar-dark.6e57c95b.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/calendar-light.62552407.svg" />
-  <img alt="3D contribution calendar: a giant stomping through my daily contributions" src="profile/calendar-dark.6e57c95b.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/calendar-dark.df5c0203.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/calendar-light.a2a5ef97.svg" />
+  <img alt="3D contribution calendar: a giant stomping through my daily contributions" src="profile/calendar-dark.df5c0203.svg" />
 </picture>
 </p>
 
@@ -72,9 +72,9 @@ Senior Full-Stack Engineer with 8+ years of experience building large-scale ente
 <p align="center">
 <a href="https://leetcode.com/u/Subzzzzzzzzz/">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/leetcode-dark.854e2245.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/leetcode-light.7e2f0a4f.svg" />
-  <img alt="LeetCode stats: 165 solved. Pixel-art mascot (fire): On fire! 56-day LeetCode streak" src="profile/leetcode-dark.854e2245.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/leetcode-dark.86c3cbc4.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/leetcode-light.771d2c8d.svg" />
+  <img alt="LeetCode stats: 165 solved. Pixel-art mascot (fire): On fire! 57-day LeetCode streak" src="profile/leetcode-dark.86c3cbc4.svg" />
 </picture>
 </a>
 </p>
@@ -86,7 +86,7 @@ Senior Full-Stack Engineer with 8+ years of experience building large-scale ente
 <div align="center">
 
 This <i>README</i> file is refreshed <b>twice a day</b>!<br/>
-Last refresh: 23 Dec 2026, 1:29 am (Asia/Kolkata)
+Last refresh: 23 Dec 2026, 12:48 pm (Asia/Kolkata)
 
 <p>
   <a href="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml"><img src="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml/badge.svg?branch=main" alt="Update README build status" height="20" align="absmiddle" /></a>
