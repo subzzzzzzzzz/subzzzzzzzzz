@@ -41,9 +41,9 @@ Senior Full-Stack Engineer with 8+ years of experience building large-scale ente
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/timeline-dark.2c7f5da9.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/timeline-light.7daac8a4.svg" />
-  <img alt="Career timeline from March 2018 to today with role changes and awards" src="profile/timeline-dark.2c7f5da9.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/timeline-dark.9a881c18.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/timeline-light.1584bc31.svg" />
+  <img alt="Career timeline from March 2018 to today with role changes and awards" src="profile/timeline-dark.9a881c18.svg" />
 </picture>
 </p>
 
@@ -55,9 +55,9 @@ Senior Full-Stack Engineer with 8+ years of experience building large-scale ente
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/calendar-dark.df5c0203.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/calendar-light.a2a5ef97.svg" />
-  <img alt="3D contribution calendar: a giant stomping through my daily contributions" src="profile/calendar-dark.df5c0203.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/calendar-dark.64efc0f1.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/calendar-light.a64cda5f.svg" />
+  <img alt="3D contribution calendar: a giant stomping through my daily contributions" src="profile/calendar-dark.64efc0f1.svg" />
 </picture>
 </p>
 
@@ -86,7 +86,7 @@ Senior Full-Stack Engineer with 8+ years of experience building large-scale ente
 <div align="center">
 
 This <i>README</i> file is refreshed <b>twice a day</b>!<br/>
-Last refresh: 24 Dec 2026, 1:07 am (Asia/Kolkata)
+Last refresh: 24 Dec 2026, 12:58 pm (Asia/Kolkata)
 
 <p>
   <a href="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml"><img src="https://github.com/subzzzzzzzzz/subzzzzzzzzz/actions/workflows/update-readme.yml/badge.svg?branch=main" alt="Update README build status" height="20" align="absmiddle" /></a>
